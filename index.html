@@ -31,18 +31,16 @@ html, body {
     background: radial-gradient(circle at center, rgba(16, 12, 42, 0.88), #020208 88%);
     backdrop-filter: blur(8px);
 }
-.overlay-screen.hidden {
-    display: none;
-}
+.overlay-screen.hidden { display: none; }
 .gate-card {
     position: relative;
-    width: min(380px, 100%);
-    padding: 28px 22px;
+    width: min(400px, 100%);
+    padding: 26px 22px;
     border-radius: 18px;
-    background: rgba(6, 10, 30, 0.88);
+    background: rgba(6, 10, 30, 0.92);
     border: 1.5px solid #00f0ff;
     box-shadow: 0 0 25px rgba(0, 240, 255, 0.45), inset 0 0 18px rgba(0, 240, 255, 0.12);
-    animation: fadeIn 0.8s ease;
+    animation: fadeIn 0.6s ease;
 }
 .gate-card h2 {
     margin: 0 0 10px;
@@ -53,7 +51,7 @@ html, body {
     color: #d9faff;
     font-size: 14px;
     line-height: 1.5;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 .gate-input {
     width: 100%;
@@ -67,9 +65,7 @@ html, body {
     outline: none;
     margin-bottom: 12px;
 }
-.gate-input:focus {
-    box-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
-}
+.gate-input:focus { box-shadow: 0 0 12px rgba(0, 240, 255, 0.7); }
 .gate-error {
     color: #ff6b81;
     font-size: 13px;
@@ -88,11 +84,27 @@ html, body {
     font-weight: bold;
     box-shadow: 0 0 12px #00f0ff;
 }
+.close-modal-x {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 240, 255, 0.6);
+    background: rgba(0, 15, 35, 0.8);
+    color: #dffcff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.close-modal-x:hover { background: #00f0ff; color: #001018; }
 
-/* ANIMASI ROBOT AI LUCU */
+/* =========================
+   ANIMASI ROBOT AI
+   ========================= */
 .ai-robot-wrap {
-    width: 110px;
-    height: 115px;
+    width: 112px;
+    height: 118px;
     margin: 0 auto 8px;
     display: flex;
     align-items: center;
@@ -100,33 +112,96 @@ html, body {
     animation: robotFloat 2.6s ease-in-out infinite;
     filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.55));
 }
+.ai-robot-wrap.roaming {
+    animation: robotRoam 3.6s ease-in-out infinite;
+}
+.ai-robot-wrap.laughing {
+    animation: robotLaugh 0.32s ease-in-out infinite !important;
+}
 @keyframes robotFloat {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-9px); }
 }
+@keyframes robotRoam {
+    0%, 100% { transform: translate(-26px, 0px) rotate(-5deg); }
+    25% { transform: translate(0px, -10px) rotate(0deg); }
+    50% { transform: translate(26px, 0px) rotate(5deg); }
+    75% { transform: translate(0px, -6px) rotate(0deg); }
+}
+@keyframes robotLaugh {
+    0%, 100% { transform: translateY(0) scale(1) rotate(-3deg); }
+    50% { transform: translateY(-9px) scale(1.07) rotate(3deg); }
+}
 .robot-eye {
     transform-origin: center;
     transform-box: fill-box;
-    animation: robotBlink 3.6s infinite;
+    animation: robotBlink 3.4s infinite;
 }
 @keyframes robotBlink {
     0%, 92%, 100% { transform: scaleY(1); }
     95%, 97% { transform: scaleY(0.12); }
 }
-.robot-antenna-tip {
-    animation: antennaPulse 1.4s ease-in-out infinite;
-}
+.robot-antenna-tip { animation: antennaPulse 1.4s ease-in-out infinite; }
 @keyframes antennaPulse {
-    0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px #00f0ff); }
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px #00f0ff); }
     50% { opacity: 0.45; }
 }
 .robot-wave-arm {
-    transform-origin: 86px 68px;
-    animation: robotWave 1.8s ease-in-out infinite;
+    transform-origin: 86px 76px;
+    animation: robotWave 1.2s ease-in-out infinite;
+}
+.robot-wave-arm-left {
+    transform-origin: 33px 78px;
+    animation: robotWaveLeft 1.6s ease-in-out infinite;
 }
 @keyframes robotWave {
     0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-28deg); }
+    50% { transform: rotate(-36deg); }
+}
+@keyframes robotWaveLeft {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(22deg); }
+}
+
+/* BALON KOMIK */
+.comic-bubble {
+    position: relative;
+    background: #ffffff;
+    color: #091326;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 3px solid #00f0ff;
+    margin: 0 auto 14px;
+    max-width: 330px;
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.35);
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.comic-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 14px 10px 0;
+    border-style: solid;
+    border-color: #00f0ff transparent transparent;
+}
+.comic-bubble::before {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 11px 8px 0;
+    border-style: solid;
+    border-color: #ffffff transparent transparent;
+    z-index: 1;
 }
 
 .choice-area {
@@ -137,17 +212,61 @@ html, body {
     justify-content: center;
     gap: 16px;
 }
-#btn-yes { z-index: 2; }
-#btn-no {
+.dodge-btn {
     position: relative;
     transition: left 0.12s ease, top 0.12s ease;
-    border-color: #ff5e7e;
-    color: #ffdce3;
+    border-color: #ff5e7e !important;
+    color: #ffdce3 !important;
 }
-#btn-no:hover {
-    background: rgba(255, 94, 126, 0.2);
-    color: white;
-    box-shadow: 0 0 15px rgba(255, 94, 126, 0.6);
+.dodge-btn:hover {
+    background: rgba(255, 94, 126, 0.2) !important;
+    color: white !important;
+    box-shadow: 0 0 15px rgba(255, 94, 126, 0.6) !important;
+}
+
+/* ROBOT NGENDAP-NGENDAP NGINTIP DI HALAMAN UTAMA */
+.peeking-robot {
+    position: absolute;
+    top: -68px;
+    right: -18px;
+    width: 84px;
+    height: 86px;
+    z-index: 3;
+    pointer-events: none;
+    animation: sneakPeek 5.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.7));
+}
+@keyframes sneakPeek {
+    0%, 100% { transform: translate(0px, 26px) rotate(-10deg); }
+    18% { transform: translate(-8px, 0px) rotate(6deg); }
+    35% { transform: translate(-12px, 4px) rotate(-4deg); }
+    55% { transform: translate(-4px, -4px) rotate(8deg); }
+    78% { transform: translate(0px, 16px) rotate(-8deg); }
+}
+
+/* ROBOT PENDAMPING DI DALAM PANEL */
+.panel-robot-companion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: -6px auto 14px;
+    padding: 8px 16px;
+    width: fit-content;
+    border-radius: 99px;
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.55);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+}
+.panel-robot-companion span {
+    font-size: 13px;
+    color: #dffcff;
+    font-weight: bold;
+    text-align: left;
+}
+.mini-robot-bob {
+    animation: robotFloat 2.2s ease-in-out infinite;
+    flex-shrink: 0;
 }
 
 /* =========================
@@ -161,11 +280,7 @@ html, body {
     z-index: 0;
     background: radial-gradient(ellipse at center, #0e0a2b 0%, #050514 55%, #020208 100%);
 }
-#webgl-container canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
+#webgl-container canvas { display: block; width: 100%; height: 100%; }
 .stars {
     position: fixed;
     inset: 0;
@@ -179,8 +294,6 @@ html, body {
     from { background-position: 0 0; }
     to { background-position: 10000px 5000px; }
 }
-
-/* Bintang jatuh */
 .shooting-stars {
     position: fixed;
     inset: 0;
@@ -201,7 +314,6 @@ html, body {
 .shooting-star:nth-child(1) { top: 12%; left: 75%; animation-delay: 1s; animation-duration: 6.5s; }
 .shooting-star:nth-child(2) { top: 28%; left: 90%; animation-delay: 3.8s; animation-duration: 8s; }
 .shooting-star:nth-child(3) { top: 5%; left: 45%; animation-delay: 6.2s; animation-duration: 7.5s; }
-
 @keyframes shoot {
     0% { opacity: 0; transform: translate(0, 0) rotate(-35deg); }
     6% { opacity: 1; }
@@ -216,7 +328,7 @@ html, body {
     position: relative;
     z-index: 2;
     width: min(270px, calc(100vw - 32px));
-    margin: 50px auto 0;
+    margin: 86px auto 0;
     padding: 16px;
     background: rgba(5, 8, 22, 0.72);
     border: 1px solid rgba(0, 240, 255, 0.95);
@@ -233,7 +345,9 @@ html, body {
     from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
 }
-.container img {
+.container img.profile-pic {
+    position: relative;
+    z-index: 2;
     width: 160px;
     height: 160px;
     max-width: 100%;
@@ -244,10 +358,7 @@ html, body {
     box-shadow: 0 0 10px #00f0ff, 0 0 22px #00f0ff,
                 0 0 40px rgba(0, 140, 255, 0.9);
 }
-h2 {
-    color: #00f0ff;
-    text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
-}
+h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
 .link {
     display: block;
     margin: 12px 0;
@@ -269,9 +380,9 @@ h2 {
                 0 0 48px rgba(0, 140, 255, 0.95);
     transform: scale(1.04);
 }
-@media (max-height: 650px) {
-    .container { margin-top: 12px; padding: 12px; }
-    .container img { width: 120px; height: 120px; }
+@media (max-height: 680px) {
+    .container { margin-top: 62px; padding: 12px; }
+    .container img.profile-pic { width: 120px; height: 120px; }
     .link { margin: 7px 0; padding: 9px; }
 }
 
@@ -299,14 +410,8 @@ h2 {
     box-shadow: 0 0 15px rgba(0, 240, 255, 0.65);
     transition: transform 0.25s, background 0.25s;
 }
-.floating-music-btn:hover {
-    transform: scale(1.08);
-    background: #00f0ff;
-    color: #001018;
-}
-.floating-music-btn.playing {
-    animation: spinGlow 3s linear infinite;
-}
+.floating-music-btn:hover { transform: scale(1.08); background: #00f0ff; color: #001018; }
+.floating-music-btn.playing { animation: spinGlow 3s linear infinite; }
 @keyframes spinGlow {
     0% { box-shadow: 0 0 12px #00f0ff; }
     50% { box-shadow: 0 0 28px #00f0ff, 0 0 40px rgba(0,140,255,0.8); }
@@ -322,10 +427,7 @@ h2 {
     cursor: pointer;
     box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
 }
-.floating-playlist-btn:hover {
-    background: #00f0ff;
-    color: #001018;
-}
+.floating-playlist-btn:hover { background: #00f0ff; color: #001018; }
 
 /* =========================
    PANEL GALERI, NOTE, MUSIK
@@ -361,99 +463,41 @@ h2 {
 }
 .neon-button:hover { background: #00f0ff; color: #001018; box-shadow: 0 0 22px #00f0ff; }
 .danger-button {
-    border-color: #ff5e7e;
-    background: rgba(255, 94, 126, 0.12);
-    color: #ffdce3;
-    padding: 6px 10px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 12px;
+    border-color: #ff5e7e; background: rgba(255, 94, 126, 0.12); color: #ffdce3;
+    padding: 6px 10px; border-radius: 7px; cursor: pointer; font-size: 12px;
 }
-.danger-button:hover {
-    background: #ff5e7e;
-    color: white;
-}
+.danger-button:hover { background: #ff5e7e; color: white; }
 
-/* MY NOTE STYLE */
+/* MY NOTE */
 .permanent-note-box {
-    text-align: left;
-    padding: 18px;
-    margin: 0 auto 22px;
-    max-width: 680px;
-    border-radius: 14px;
-    border: 1px solid rgba(0, 240, 255, 0.6);
-    background: rgba(0, 18, 40, 0.65);
-    color: #e6fbff;
-    line-height: 1.7;
-    font-size: 15px;
-    white-space: pre-line;
+    text-align: left; padding: 18px; margin: 0 auto 22px; max-width: 680px;
+    border-radius: 14px; border: 1px solid rgba(0, 240, 255, 0.6);
+    background: rgba(0, 18, 40, 0.65); color: #e6fbff; line-height: 1.7; font-size: 15px; white-space: pre-line;
 }
 .note-storage-box {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 18px;
-    border-radius: 14px;
-    border: 1px dashed rgba(0, 240, 255, 0.7);
-    background: rgba(0, 0, 0, 0.4);
-    text-align: left;
+    max-width: 680px; margin: 0 auto; padding: 18px; border-radius: 14px;
+    border: 1px dashed rgba(0, 240, 255, 0.7); background: rgba(0, 0, 0, 0.4); text-align: left;
 }
-.note-storage-box h3 {
-    margin: 0 0 12px;
-    color: #00f0ff;
-    font-size: 16px;
-}
-.note-file-list {
-    list-style: none;
-    padding: 0;
-    margin: 14px 0 0;
-}
+.note-storage-box h3 { margin: 0 0 12px; color: #00f0ff; font-size: 16px; }
+.note-file-list { list-style: none; padding: 0; margin: 14px 0 0; }
 .note-file-list li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    border-radius: 10px;
-    border: 1px solid rgba(0, 240, 255, 0.35);
-    background: rgba(0, 20, 42, 0.6);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 12px; margin-bottom: 8px; border-radius: 10px;
+    border: 1px solid rgba(0, 240, 255, 0.35); background: rgba(0, 20, 42, 0.6);
 }
-.note-file-info {
-    flex: 1;
-    min-width: 140px;
-    overflow-wrap: anywhere;
-    font-size: 13px;
-}
-.note-file-info small {
-    display: block;
-    color: #9ad8e6;
-}
-.note-file-actions {
-    display: flex;
-    gap: 6px;
-}
+.note-file-info { flex: 1; min-width: 140px; overflow-wrap: anywhere; font-size: 13px; }
+.note-file-info small { display: block; color: #9ad8e6; }
+.note-file-actions { display: flex; gap: 6px; }
 
 /* GALERI */
 .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 640px; margin: 0 auto; }
 .photo-frame {
-    width: 100%;
-    min-width: 0;
-    padding: 10px;
-    border: 2px solid #00f0ff;
-    border-radius: 14px;
-    background: rgba(0, 0, 0, .55);
-    box-shadow: 0 0 10px #00f0ff, 0 0 22px rgba(0,240,255,.65),
-                inset 0 0 12px rgba(0,240,255,.18);
+    width: 100%; min-width: 0; padding: 10px; border: 2px solid #00f0ff; border-radius: 14px;
+    background: rgba(0, 0, 0, .55); box-shadow: 0 0 10px #00f0ff, 0 0 22px rgba(0,240,255,.65), inset 0 0 12px rgba(0,240,255,.18);
     transition: transform .25s, box-shadow .25s;
 }
-.photo-frame:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 15px #00f0ff, 0 0 32px #00f0ff,
-                0 0 48px rgba(0,140,255,.85);
-}
-.photo-frame img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; cursor: zoom-in; transition: transform .25s, filter .25s; }
-.photo-frame img:hover { filter: brightness(1.12); }
+.photo-frame:hover { transform: translateY(-4px); box-shadow: 0 0 15px #00f0ff, 0 0 32px #00f0ff, 0 0 48px rgba(0,140,255,.85); }
+.photo-frame img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; cursor: zoom-in; }
 .photo-frame p { margin: 10px 0 2px; color: #dffcff; font-weight: bold; overflow-wrap: anywhere; }
 
 /* MUSIC PLAYER */
@@ -465,8 +509,7 @@ h2 {
 .music-heading { color: #00f0ff; font-size: 11px; letter-spacing: 4px; margin: 5px 0 20px; }
 #album-cover {
     display: block; width: min(220px, 80%); aspect-ratio: 1; object-fit: cover;
-    margin: 0 auto 18px; border-radius: 15px; border: 1px solid #00f0ff;
-    box-shadow: 0 0 24px rgba(0,240,255,.35);
+    margin: 0 auto 18px; border-radius: 15px; border: 1px solid #00f0ff; box-shadow: 0 0 24px rgba(0,240,255,.35);
 }
 #song-title { margin: 8px 0; font-size: 20px; overflow-wrap: anywhere; }
 #song-artist { color: #a8dce8; margin: 0 0 18px; font-size: 13px; }
@@ -526,36 +569,26 @@ h2 {
      ===================================== -->
 <div class="overlay-screen hidden" id="ai-question-screen">
   <div class="gate-card">
-    <!-- ANIMASI ROBOT AI MINI -->
     <div class="ai-robot-wrap" aria-hidden="true">
       <svg viewBox="0 0 120 125" width="110" height="115" xmlns="http://www.w3.org/2000/svg">
-        <!-- Antena -->
         <line x1="60" y1="26" x2="60" y2="12" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
         <circle class="robot-antenna-tip" cx="60" cy="10" r="6" fill="#00f0ff"/>
-        <!-- Telinga -->
         <rect x="20" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
         <rect x="90" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
-        <!-- Kepala -->
         <rect x="28" y="26" width="64" height="50" rx="18" fill="#102542" stroke="#00f0ff" stroke-width="3"/>
-        <!-- Layar Wajah -->
         <rect x="36" y="34" width="48" height="34" rx="11" fill="#041022"/>
-        <!-- Mata Berkedip -->
         <circle class="robot-eye" cx="49" cy="49" r="5.5" fill="#00f0ff"/>
         <circle class="robot-eye" cx="71" cy="49" r="5.5" fill="#00f0ff"/>
-        <!-- Pipi Merona -->
         <ellipse cx="42" cy="57" rx="4" ry="2.2" fill="#ff7eb3" opacity="0.75"/>
         <ellipse cx="78" cy="57" rx="4" ry="2.2" fill="#ff7eb3" opacity="0.75"/>
-        <!-- Senyum -->
         <path d="M53 57 Q60 63 67 57" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- Tangan Kiri -->
-        <rect x="19" y="82" width="14" height="22" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
-        <!-- Tangan Kanan Melambai -->
+        <g class="robot-wave-arm-left">
+          <rect x="19" y="76" width="14" height="22" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
         <g class="robot-wave-arm">
           <rect x="87" y="64" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
         </g>
-        <!-- Badan -->
         <rect x="36" y="79" width="48" height="32" rx="14" fill="#102542" stroke="#00f0ff" stroke-width="2.5"/>
-        <!-- Ikon Hati / Inti di Dada -->
         <circle cx="60" cy="95" r="7" fill="#00f0ff" opacity="0.25"/>
         <circle class="robot-antenna-tip" cx="60" cy="95" r="3.5" fill="#ff7eb3"/>
       </svg>
@@ -564,9 +597,106 @@ h2 {
     <span class="ai-badge">AI VERIFICATION</span>
     <h2>Haii, tunggu sebentar...</h2>
     <p>Apakah ini benar kamu wanita yang cantik itu?</p>
-    <div class="choice-area" id="choice-area">
-      <button class="neon-button" id="btn-yes" type="button" onclick="enterMainSite()">Iya</button>
-      <button class="neon-button" id="btn-no" type="button">Bukan</button>
+    <div class="choice-area" id="choice-area-1">
+      <button class="neon-button" id="btn-yes" type="button" onclick="openAiChatScreen()">Iya</button>
+      <button class="neon-button dodge-btn" id="btn-no" type="button">Bukan</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================
+     3. LAYAR PERCAKAPAN KOMIK AI (Awal)
+     ===================================== -->
+<div class="overlay-screen hidden" id="ai-chat-screen">
+  <div class="gate-card">
+    <span class="ai-badge">PESAN SPESIAL</span>
+    <div class="comic-bubble" id="comic-text">
+      Hehe beneran kamu yaa! Aku disuruh bilang sesuatu biar kamu senyum hari ini 😊
+    </div>
+
+    <div class="ai-robot-wrap roaming" id="chat-robot-wrap" aria-hidden="true">
+      <svg viewBox="0 0 120 125" width="110" height="115" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="26" x2="60" y2="12" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+        <circle class="robot-antenna-tip" cx="60" cy="10" r="6" fill="#00f0ff"/>
+        <rect x="20" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+        <rect x="90" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+        <rect x="28" y="26" width="64" height="50" rx="18" fill="#102542" stroke="#00f0ff" stroke-width="3"/>
+        <rect x="36" y="34" width="48" height="34" rx="11" fill="#041022"/>
+        <g id="chat-eyes-normal">
+          <circle class="robot-eye" cx="49" cy="49" r="5.5" fill="#00f0ff"/>
+          <circle class="robot-eye" cx="71" cy="49" r="5.5" fill="#00f0ff"/>
+        </g>
+        <g id="chat-eyes-laugh" style="display:none;">
+          <path d="M43 51 Q49 43 55 51" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M65 51 Q71 43 77 51" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <ellipse cx="42" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
+        <ellipse cx="78" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
+        <path d="M52 57 Q60 65 68 57" fill="none" stroke="#00f0ff" stroke-width="2.8" stroke-linecap="round"/>
+        <g class="robot-wave-arm-left">
+          <rect x="19" y="76" width="14" height="22" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <g class="robot-wave-arm">
+          <rect x="87" y="64" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <rect x="36" y="79" width="48" height="32" rx="14" fill="#102542" stroke="#00f0ff" stroke-width="2.5"/>
+        <circle cx="60" cy="95" r="7" fill="#00f0ff" opacity="0.25"/>
+        <circle class="robot-antenna-tip" cx="60" cy="95" r="3.5" fill="#ff7eb3"/>
+      </svg>
+    </div>
+
+    <div class="choice-area" id="choice-area-2">
+      <button class="neon-button" id="btn-like" type="button" onclick="enterMainSite()">Suka ❤️</button>
+      <button class="neon-button dodge-btn" id="btn-dislike" type="button">Tidak Suka</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================
+     4. POPUP RAYUAN KHUSUS IG & TIKTOK
+     ===================================== -->
+<div class="overlay-screen hidden" id="social-prompt-screen">
+  <div class="gate-card">
+    <button class="close-modal-x" type="button" onclick="closeSocialPrompt()">×</button>
+    <span class="ai-badge" id="social-badge">INSTAGRAM</span>
+    <div class="comic-bubble" id="social-comic-text">
+      Eits sebelum buka, dengerin dulu yaa 😊
+    </div>
+
+    <div class="ai-robot-wrap roaming" id="social-robot-wrap" aria-hidden="true">
+      <svg viewBox="0 0 120 125" width="110" height="115" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="26" x2="60" y2="12" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+        <circle class="robot-antenna-tip" cx="60" cy="10" r="6" fill="#00f0ff"/>
+        <rect x="20" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+        <rect x="90" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+        <rect x="28" y="26" width="64" height="50" rx="18" fill="#102542" stroke="#00f0ff" stroke-width="3"/>
+        <rect x="36" y="34" width="48" height="34" rx="11" fill="#041022"/>
+        <g id="social-eyes-normal">
+          <circle class="robot-eye" cx="49" cy="49" r="5.5" fill="#00f0ff"/>
+          <circle class="robot-eye" cx="71" cy="49" r="5.5" fill="#00f0ff"/>
+        </g>
+        <g id="social-eyes-laugh" style="display:none;">
+          <path d="M43 51 Q49 43 55 51" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M65 51 Q71 43 77 51" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <ellipse cx="42" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
+        <ellipse cx="78" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
+        <path d="M52 57 Q60 65 68 57" fill="none" stroke="#00f0ff" stroke-width="2.8" stroke-linecap="round"/>
+        <g class="robot-wave-arm-left">
+          <rect x="19" y="76" width="14" height="22" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <g class="robot-wave-arm">
+          <rect x="87" y="64" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <rect x="36" y="79" width="48" height="32" rx="14" fill="#102542" stroke="#00f0ff" stroke-width="2.5"/>
+        <circle cx="60" cy="95" r="7" fill="#00f0ff" opacity="0.25"/>
+        <circle class="robot-antenna-tip" cx="60" cy="95" r="3.5" fill="#ff7eb3"/>
+      </svg>
+    </div>
+
+    <div class="choice-area" id="choice-area-social">
+      <button class="neon-button" id="btn-social-like" type="button" onclick="confirmSocialOpen()">Suka ❤️</button>
+      <button class="neon-button dodge-btn" id="btn-social-dislike" type="button">Tidak Suka</button>
     </div>
   </div>
 </div>
@@ -582,12 +712,35 @@ h2 {
 
 <!-- KONTEN UTAMA -->
 <div class="container">
-  <img src="Vyna_Sylviana.jpg" alt="Vyna Sylviana">
+  <!-- ROBOT NGENDAP-NGENDAP NGINTIP DENGAN TANGAN BERGERAK -->
+  <div class="peeking-robot" aria-hidden="true">
+    <svg viewBox="0 0 120 125" width="84" height="86" xmlns="http://www.w3.org/2000/svg">
+      <line x1="60" y1="26" x2="60" y2="12" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+      <circle class="robot-antenna-tip" cx="60" cy="10" r="6" fill="#00f0ff"/>
+      <rect x="20" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+      <rect x="90" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+      <rect x="28" y="26" width="64" height="50" rx="18" fill="#102542" stroke="#00f0ff" stroke-width="3"/>
+      <rect x="36" y="34" width="48" height="34" rx="11" fill="#041022"/>
+      <circle class="robot-eye" cx="49" cy="49" r="5.5" fill="#00f0ff"/>
+      <circle class="robot-eye" cx="71" cy="49" r="5.5" fill="#00f0ff"/>
+      <ellipse cx="42" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
+      <ellipse cx="78" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
+      <path d="M52 57 Q60 64 68 57" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+      <g class="robot-wave-arm-left">
+        <rect x="18" y="66" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+      </g>
+      <g class="robot-wave-arm">
+        <rect x="88" y="62" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <img class="profile-pic" src="Vyna_Sylviana.jpg" alt="Vyna Sylviana">
   <h2>Queen Of Angel</h2>
   <p>Vyna Sylviana</p>
 
-  <a class="link" href="https://www.instagram.com/fauzan02_rzan?mdxt=eWExcHp2MnA5bmVz" target="_blank" rel="noopener noreferrer">Instagram</a>
-  <a class="link" href="https://www.tiktok.com/@rofialqory?_r=1&_t=ZS-9Ayv8YvK0G4" target="_blank" rel="noopener noreferrer">TikTok</a>
+  <a class="link" href="https://www.instagram.com/fauzan02_rzan?mdxt=eWExcHp2MnA5bmVz" onclick="openSocialPrompt(event, 'instagram', this.href)">Instagram</a>
+  <a class="link" href="https://www.tiktok.com/@rofialqory?_r=1&_t=ZS-9Ayv8YvK0G4" onclick="openSocialPrompt(event, 'tiktok', this.href)">TikTok</a>
   <a class="link" href="#galeri" onclick="openPanel('gallery-panel'); return false;">My File</a>
   <a class="link" href="#my-note" onclick="openPanel('note-panel'); return false;">My Note</a>
 </div>
@@ -601,6 +754,28 @@ h2 {
 <!-- PANEL GALERI -->
 <section class="panel" id="gallery-panel" aria-hidden="true">
   <div class="panel-card">
+    <div class="panel-robot-companion">
+      <svg class="mini-robot-bob" viewBox="0 0 120 115" width="48" height="46" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="24" x2="60" y2="10" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+        <circle class="robot-antenna-tip" cx="60" cy="9" r="5" fill="#00f0ff"/>
+        <rect x="28" y="24" width="64" height="48" rx="18" fill="#102542" stroke="#00f0ff" stroke-width="3"/>
+        <rect x="36" y="32" width="48" height="32" rx="10" fill="#041022"/>
+        <circle class="robot-eye" cx="49" cy="47" r="5" fill="#00f0ff"/>
+        <circle class="robot-eye" cx="71" cy="47" r="5" fill="#00f0ff"/>
+        <ellipse cx="42" cy="54" rx="4" ry="2" fill="#ff7eb3" opacity="0.8"/>
+        <ellipse cx="78" cy="54" rx="4" ry="2" fill="#ff7eb3" opacity="0.8"/>
+        <path d="M52 54 Q60 61 68 54" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="robot-wave-arm-left">
+          <rect x="18" y="72" width="13" height="20" rx="6.5" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <g class="robot-wave-arm">
+          <rect x="89" y="62" width="13" height="22" rx="6.5" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <rect x="36" y="75" width="48" height="28" rx="12" fill="#102542" stroke="#00f0ff" stroke-width="2.5"/>
+      </svg>
+      <span>Aku ikut masuk ke galeri yaa! Foto-fotonya bikin salah fokus ✨</span>
+    </div>
+
     <h2 class="panel-title">My Queen</h2>
     <p class="panel-description">You Are My Heart.</p>
     <div class="photo-grid">
@@ -624,6 +799,28 @@ h2 {
 <!-- PANEL MY NOTE -->
 <section class="panel" id="note-panel" aria-hidden="true">
   <div class="panel-card">
+    <div class="panel-robot-companion">
+      <svg class="mini-robot-bob" viewBox="0 0 120 115" width="48" height="46" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="24" x2="60" y2="10" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+        <circle class="robot-antenna-tip" cx="60" cy="9" r="5" fill="#00f0ff"/>
+        <rect x="28" y="24" width="64" height="48" rx="18" fill="#102542" stroke="#00f0ff" stroke-width="3"/>
+        <rect x="36" y="32" width="48" height="32" rx="10" fill="#041022"/>
+        <circle class="robot-eye" cx="49" cy="47" r="5" fill="#00f0ff"/>
+        <circle class="robot-eye" cx="71" cy="47" r="5" fill="#00f0ff"/>
+        <ellipse cx="42" cy="54" rx="4" ry="2" fill="#ff7eb3" opacity="0.8"/>
+        <ellipse cx="78" cy="54" rx="4" ry="2" fill="#ff7eb3" opacity="0.8"/>
+        <path d="M52 54 Q60 61 68 54" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="robot-wave-arm-left">
+          <rect x="18" y="72" width="13" height="20" rx="6.5" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <g class="robot-wave-arm">
+          <rect x="89" y="62" width="13" height="22" rx="6.5" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <rect x="36" y="75" width="48" height="28" rx="12" fill="#102542" stroke="#00f0ff" stroke-width="2.5"/>
+      </svg>
+      <span>Baca pelan-pelan yaa, aku temenin sambil senyum di sini 😊</span>
+    </div>
+
     <h2 class="panel-title">My Note</h2>
     <p class="panel-description">Kata-kata spesial dan tempat menyimpan file kamu.</p>
 
@@ -699,7 +896,7 @@ Jangan lupa jaga kesehatan, tetap tersenyum, dan ingat kalau kamu selalu berharg
 
 <script>
 // =========================================================
-// 1. LOGIKA SANDI & PERTANYAAN AI
+// 1. LOGIKA SANDI, PERTANYAAN AI, & PERCAKAPAN KOMIK
 // =========================================================
 function checkPassword() {
   const input = document.getElementById('password-input');
@@ -719,25 +916,173 @@ document.getElementById('password-input').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') checkPassword();
 });
 
-function enterMainSite() {
+const sweetComicLines = [
+  "Hehe beneran kamu yaa! Aku disuruh bilang sesuatu biar kamu senyum hari ini 😊",
+  "Kalau bintang punya suara, pasti mereka iri karena senyummu jauh lebih terang ✨",
+  "Pembuat website ini sudah lama banget mengagumimu, makanya semua ini dibuat khusus buat kamu 💙",
+  "Gimana, sudah mulai senyum belum? Kalau suka, klik tombol Suka yaa! 😄"
+];
+const laughLines = [
+  "Wkwkwk gak kena! Tombolnya kabur! 😝",
+  "Hahaha meleset lagi! Jangan klik yang itu dong 😆",
+  "Eits gak bisa diklik! Robotku sudah jaga-jaga 😎"
+];
+
+// Rayuan & Lelucon KHUSUS Instagram
+const igComicLines = [
+  "Eh mau buka Instagram yaa? Hati-hati nanti senyum sendiri liat postingannya 😳✨",
+  "Tahu gak bedanya Instagram sama kamu? Kalau Instagram isinya story, kalau kamu isinya selalu di hati 💙",
+  "Ayo mampir IG-nya! Siapa tahu habis ini bisa saling balas story tiap hari hehe 😊"
+];
+const igLaughLines = [
+  "Wkwkwk gak kena! Masa IG orang yang lagi jatuh cinta gak dibuka sih? 😝",
+  "Hahaha meleset! Tombol 'Tidak Suka'-nya malu, soalnya dia juga pengen kamu buka IG-nya 😆",
+  "Eits kabur! Udah deh klik 'Suka' aja biar si pemilik IG senang banget hari ini 🥰"
+];
+
+// Rayuan & Lelucon KHUSUS TikTok
+const tiktokComicLines = [
+  "Ciee mau buka TikTok! Awas nanti FYP-nya kalah cantik sama kamu 🤭✨",
+  "TikTok mah cuma 15 detik, tapi kalau mikirin kamu tuh bisa seharian penuh gak kelar-kelar 💙",
+  "Yuk intip TikTok-nya! Jangan lupa senyum pas nonton videonya yaa 😊"
+];
+const tiktokLaughLines = [
+  "Hahaha gak kena lagi! Nolak buka TikTok sama aja nolak senyum gratis lho 😜",
+  "Wkwkwk meleset! Aku gak bakal kasih tombol itu ketangkap sebelum kamu klik 'Suka' 😆",
+  "Eits gagal! Udah klik 'Suka' aja, nanti aku joget bareng di dalam TikTok-nya 🤖💃"
+];
+
+let comicInterval = null;
+let comicIndex = 0;
+
+function openAiChatScreen() {
   document.getElementById('ai-question-screen').classList.add('hidden');
+  document.getElementById('ai-chat-screen').classList.remove('hidden');
+
+  const bubble = document.getElementById('comic-text');
+  comicIndex = 0;
+  bubble.textContent = sweetComicLines[0];
+
+  if (comicInterval) clearInterval(comicInterval);
+  comicInterval = setInterval(() => {
+    comicIndex = (comicIndex + 1) % sweetComicLines.length;
+    bubble.textContent = sweetComicLines[comicIndex];
+  }, 4200);
 }
 
-const btnNo = document.getElementById('btn-no');
-const choiceArea = document.getElementById('choice-area');
-
-function dodgeNoButton(e) {
-  if (e) e.preventDefault();
-  btnNo.style.position = 'absolute';
-  const maxX = choiceArea.clientWidth - btnNo.offsetWidth;
-  const maxY = choiceArea.clientHeight - btnNo.offsetHeight;
-  btnNo.style.left = Math.max(0, Math.floor(Math.random() * maxX)) + 'px';
-  btnNo.style.top = Math.max(0, Math.floor(Math.random() * maxY)) + 'px';
+function enterMainSite() {
+  if (comicInterval) clearInterval(comicInterval);
+  document.getElementById('ai-chat-screen').classList.add('hidden');
 }
 
-btnNo.addEventListener('mouseenter', dodgeNoButton);
-btnNo.addEventListener('touchstart', dodgeNoButton, { passive: false });
-btnNo.addEventListener('click', dodgeNoButton);
+// Fungsi tombol menghindar umum
+function attachDodge(btnId, areaId, onDodgeCallback) {
+  const btn = document.getElementById(btnId);
+  const area = document.getElementById(areaId);
+  if (!btn || !area) return;
+
+  function dodge(e) {
+    if (e) e.preventDefault();
+    btn.style.position = 'absolute';
+    const maxX = Math.max(0, area.clientWidth - btn.offsetWidth);
+    const maxY = Math.max(0, area.clientHeight - btn.offsetHeight);
+    btn.style.left = Math.floor(Math.random() * maxX) + 'px';
+    btn.style.top = Math.floor(Math.random() * maxY) + 'px';
+    if (onDodgeCallback) onDodgeCallback();
+  }
+
+  btn.addEventListener('mouseenter', dodge);
+  btn.addEventListener('touchstart', dodge, { passive: false });
+  btn.addEventListener('click', dodge);
+}
+
+attachDodge('btn-no', 'choice-area-1');
+
+let laughTimeout = null;
+attachDodge('btn-dislike', 'choice-area-2', () => {
+  const wrap = document.getElementById('chat-robot-wrap');
+  const eyesNormal = document.getElementById('chat-eyes-normal');
+  const eyesLaugh = document.getElementById('chat-eyes-laugh');
+  const bubble = document.getElementById('comic-text');
+
+  wrap.classList.add('laughing');
+  eyesNormal.style.display = 'none';
+  eyesLaugh.style.display = 'block';
+  bubble.textContent = laughLines[Math.floor(Math.random() * laughLines.length)];
+
+  if (laughTimeout) clearTimeout(laughTimeout);
+  laughTimeout = setTimeout(() => {
+    wrap.classList.remove('laughing');
+    eyesNormal.style.display = 'block';
+    eyesLaugh.style.display = 'none';
+  }, 1300);
+});
+
+// Logika Popup IG & TikTok
+let pendingSocialUrl = '';
+let pendingSocialPlatform = 'instagram';
+let socialInterval = null;
+let socialIndex = 0;
+let socialLaughTimeout = null;
+
+function openSocialPrompt(event, platform, url) {
+  event.preventDefault();
+  pendingSocialPlatform = platform;
+  pendingSocialUrl = url;
+
+  const badge = document.getElementById('social-badge');
+  const bubble = document.getElementById('social-comic-text');
+  const dislikeBtn = document.getElementById('btn-social-dislike');
+
+  // Reset posisi tombol Tidak Suka
+  dislikeBtn.style.position = 'relative';
+  dislikeBtn.style.left = '0px';
+  dislikeBtn.style.top = '0px';
+
+  const lines = platform === 'instagram' ? igComicLines : tiktokComicLines;
+  badge.textContent = platform === 'instagram' ? 'INSTAGRAM SPECIAL' : 'TIKTOK SPECIAL';
+  socialIndex = 0;
+  bubble.textContent = lines[0];
+
+  if (socialInterval) clearInterval(socialInterval);
+  socialInterval = setInterval(() => {
+    socialIndex = (socialIndex + 1) % lines.length;
+    bubble.textContent = lines[socialIndex];
+  }, 4200);
+
+  document.getElementById('social-prompt-screen').classList.remove('hidden');
+}
+
+function closeSocialPrompt() {
+  if (socialInterval) clearInterval(socialInterval);
+  document.getElementById('social-prompt-screen').classList.add('hidden');
+}
+
+function confirmSocialOpen() {
+  const url = pendingSocialUrl;
+  closeSocialPrompt();
+  if (url) window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+attachDodge('btn-social-dislike', 'choice-area-social', () => {
+  const wrap = document.getElementById('social-robot-wrap');
+  const eyesNormal = document.getElementById('social-eyes-normal');
+  const eyesLaugh = document.getElementById('social-eyes-laugh');
+  const bubble = document.getElementById('social-comic-text');
+  const pool = pendingSocialPlatform === 'instagram' ? igLaughLines : tiktokLaughLines;
+
+  wrap.classList.add('laughing');
+  eyesNormal.style.display = 'none';
+  eyesLaugh.style.display = 'block';
+  bubble.textContent = pool[Math.floor(Math.random() * pool.length)];
+
+  if (socialLaughTimeout) clearTimeout(socialLaughTimeout);
+  socialLaughTimeout = setTimeout(() => {
+    wrap.classList.remove('laughing');
+    eyesNormal.style.display = 'block';
+    eyesLaugh.style.display = 'none';
+  }, 1500);
+});
 
 // =========================================================
 // 2. PENYIMPANAN FILE DI "MY NOTE"
@@ -748,9 +1093,7 @@ function getSavedFiles() {
   try { return JSON.parse(localStorage.getItem(NOTE_STORAGE_KEY) || '[]'); }
   catch { return []; }
 }
-function setSavedFiles(files) {
-  localStorage.setItem(NOTE_STORAGE_KEY, JSON.stringify(files));
-}
+function setSavedFiles(files) { localStorage.setItem(NOTE_STORAGE_KEY, JSON.stringify(files)); }
 function formatBytes(bytes) {
   if (bytes < 1024) return bytes + ' B';
   if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
@@ -968,7 +1311,7 @@ function closePanels() {
   });
 }
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { closePanels(); hidePhoto(); }
+  if (event.key === 'Escape') { closePanels(); hidePhoto(); closeSocialPrompt(); }
 });
 
 // =========================================================
@@ -991,7 +1334,6 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.05;
 controls.enablePan = false;
 
-// --- GALAKSI SPIRAL ---
 const galaxyCount = 85000;
 const galaxyRadius = 26;
 const branches = 5;
@@ -1003,9 +1345,9 @@ const galaxyGeo = new THREE.BufferGeometry();
 const galaxyPositions = new Float32Array(galaxyCount * 3);
 const galaxyColors = new Float32Array(galaxyCount * 3);
 
-const colorInside = new THREE.Color(0xfff1c9); // Inti galaksi hangat
-const colorMid = new THREE.Color(0x00f0ff);    // Lengan cyan neon
-const colorOutside = new THREE.Color(0x6b2dff); // Tepi ungu kosmik
+const colorInside = new THREE.Color(0xfff1c9);
+const colorMid = new THREE.Color(0x00f0ff);
+const colorOutside = new THREE.Color(0x6b2dff);
 
 for (let i = 0; i < galaxyCount; i++) {
   const i3 = i * 3;
@@ -1023,11 +1365,8 @@ for (let i = 0; i < galaxyCount; i++) {
 
   const mixed = colorInside.clone();
   const ratio = radius / galaxyRadius;
-  if (ratio < 0.45) {
-    mixed.lerp(colorMid, ratio / 0.45);
-  } else {
-    mixed.copy(colorMid).lerp(colorOutside, (ratio - 0.45) / 0.55);
-  }
+  if (ratio < 0.45) mixed.lerp(colorMid, ratio / 0.45);
+  else mixed.copy(colorMid).lerp(colorOutside, (ratio - 0.45) / 0.55);
 
   galaxyColors[i3]     = mixed.r;
   galaxyColors[i3 + 1] = mixed.g;
@@ -1037,21 +1376,13 @@ for (let i = 0; i < galaxyCount; i++) {
 galaxyGeo.setAttribute('position', new THREE.BufferAttribute(galaxyPositions, 3));
 galaxyGeo.setAttribute('color', new THREE.BufferAttribute(galaxyColors, 3));
 
-const galaxyMat = new THREE.PointsMaterial({
-  size: 0.14,
-  sizeAttenuation: true,
-  depthWrite: false,
-  blending: THREE.AdditiveBlending,
-  vertexColors: true,
-  transparent: true,
-  opacity: 0.9
-});
-
-const galaxyMesh = new THREE.Points(galaxyGeo, galaxyMat);
+const galaxyMesh = new THREE.Points(galaxyGeo, new THREE.PointsMaterial({
+  size: 0.14, sizeAttenuation: true, depthWrite: false,
+  blending: THREE.AdditiveBlending, vertexColors: true, transparent: true, opacity: 0.9
+}));
 galaxyMesh.rotation.x = 0.22;
 scene.add(galaxyMesh);
 
-// --- BINTANG LATAR BELAKANG ---
 const starCount = 12000;
 const starGeo = new THREE.BufferGeometry();
 const starPos = new Float32Array(starCount * 3);
@@ -1066,28 +1397,20 @@ for (let i = 0; i < starCount; i++) {
   starPos[i3]     = (Math.random() - 0.5) * 180;
   starPos[i3 + 1] = (Math.random() - 0.5) * 180;
   starPos[i3 + 2] = (Math.random() - 0.5) * 180;
-
   const pick = Math.random();
   const c = pick < 0.6 ? sColor1 : (pick < 0.85 ? sColor2 : sColor3);
-  starColors[i3]     = c.r;
-  starColors[i3 + 1] = c.g;
-  starColors[i3 + 2] = c.b;
+  starColors[i3] = c.r; starColors[i3 + 1] = c.g; starColors[i3 + 2] = c.b;
 }
 
 starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
 starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
 
 const starMesh = new THREE.Points(starGeo, new THREE.PointsMaterial({
-  size: 0.18,
-  vertexColors: true,
-  transparent: true,
-  opacity: 0.85,
-  depthWrite: false,
-  blending: THREE.AdditiveBlending
+  size: 0.18, vertexColors: true, transparent: true, opacity: 0.85,
+  depthWrite: false, blending: THREE.AdditiveBlending
 }));
 scene.add(starMesh);
 
-// Loop animasi
 function animate() {
   requestAnimationFrame(animate);
   galaxyMesh.rotation.y += 0.0012;
