@@ -53,9 +53,16 @@ html, body {
     line-height: 1.5;
     margin-bottom: 16px;
 }
+
+/* INPUT SANDI + TOMBOL LIHAT/TUTUP */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 12px;
+}
 .gate-input {
     width: 100%;
-    padding: 12px 14px;
+    padding: 12px 44px 12px 14px;
     border-radius: 10px;
     border: 1px solid #00f0ff;
     background: rgba(0, 0, 0, 0.6);
@@ -63,9 +70,26 @@ html, body {
     font-size: 15px;
     text-align: center;
     outline: none;
-    margin-bottom: 12px;
 }
 .gate-input:focus { box-shadow: 0 0 12px rgba(0, 240, 255, 0.7); }
+.toggle-password-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #00f0ff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+}
+.toggle-password-btn:hover {
+    opacity: 0.8;
+    transform: translateY(-50%) scale(1.1);
+}
+
 .gate-error {
     color: #ff6b81;
     font-size: 13px;
@@ -244,7 +268,7 @@ html, body {
     78% { transform: translate(0px, 16px) rotate(-8deg); }
 }
 
-/* ROBOT PENDAMPING DI DALAM PANEL */
+/* ROBOT PENDAMPING DI DALAM PANEL GALERI */
 .panel-robot-companion {
     display: flex;
     align-items: center;
@@ -462,32 +486,140 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     box-shadow: 0 0 12px rgba(0,240,255,.14); transition: .25s;
 }
 .neon-button:hover { background: #00f0ff; color: #001018; box-shadow: 0 0 22px #00f0ff; }
-.danger-button {
-    border-color: #ff5e7e; background: rgba(255, 94, 126, 0.12); color: #ffdce3;
-    padding: 6px 10px; border-radius: 7px; cursor: pointer; font-size: 12px;
-}
-.danger-button:hover { background: #ff5e7e; color: white; }
 
-/* MY NOTE */
+/* MY NOTE — ANIMASI SURAT, ROBOT, & LOVE V */
+.note-robot-roam {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 16px;
+    padding: 8px 16px;
+    width: fit-content;
+    border-radius: 99px;
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.55);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.28);
+    animation: noteRobotPlayful 4.2s ease-in-out infinite;
+}
+.note-robot-roam span {
+    font-size: 13px;
+    color: #dffcff;
+    font-weight: bold;
+    text-align: left;
+}
+@keyframes noteRobotPlayful {
+    0%, 100% { transform: translate(-28px, 0px) rotate(-4deg); }
+    25% { transform: translate(0px, -8px) rotate(0deg); }
+    50% { transform: translate(28px, 2px) rotate(4deg); }
+    75% { transform: translate(8px, -6px) rotate(-2deg); }
+}
+
 .permanent-note-box {
-    text-align: left; padding: 18px; margin: 0 auto 22px; max-width: 680px;
-    border-radius: 14px; border: 1px solid rgba(0, 240, 255, 0.6);
-    background: rgba(0, 18, 40, 0.65); color: #e6fbff; line-height: 1.7; font-size: 15px; white-space: pre-line;
+    text-align: left;
+    padding: 20px;
+    margin: 0 auto 16px;
+    max-width: 680px;
+    min-height: 190px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(0, 240, 255, 0.7);
+    background: rgba(0, 18, 40, 0.72);
+    color: #e6fbff;
+    line-height: 1.8;
+    font-size: 15px;
+    white-space: pre-line;
+    box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.1), 0 0 18px rgba(0, 240, 255, 0.18);
 }
-.note-storage-box {
-    max-width: 680px; margin: 0 auto; padding: 18px; border-radius: 14px;
-    border: 1px dashed rgba(0, 240, 255, 0.7); background: rgba(0, 0, 0, 0.4); text-align: left;
+.letter-badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #001018;
+    background: #00f0ff;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-weight: bold;
+    margin-bottom: 10px;
 }
-.note-storage-box h3 { margin: 0 0 12px; color: #00f0ff; font-size: 16px; }
-.note-file-list { list-style: none; padding: 0; margin: 14px 0 0; }
-.note-file-list li {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; padding: 10px 12px; margin-bottom: 8px; border-radius: 10px;
-    border: 1px solid rgba(0, 240, 255, 0.35); background: rgba(0, 20, 42, 0.6);
+.typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: #00f0ff;
+    margin-left: 3px;
+    vertical-align: middle;
+    animation: blinkCursor 0.75s step-end infinite;
 }
-.note-file-info { flex: 1; min-width: 140px; overflow-wrap: anywhere; font-size: 13px; }
-.note-file-info small { display: block; color: #9ad8e6; }
-.note-file-actions { display: flex; gap: 6px; }
+@keyframes blinkCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+.note-nav-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px auto 24px;
+}
+
+/* ANIMASI HATI (LOVE) DENGAN HURUF V */
+.love-v-stage {
+    position: relative;
+    max-width: 680px;
+    height: 170px;
+    margin: 10px auto 0;
+    border-radius: 16px;
+    border: 1px dashed rgba(255, 110, 175, 0.6);
+    background: radial-gradient(circle at center, rgba(255, 70, 145, 0.16), rgba(0, 10, 28, 0.45));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.big-heart-v {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: heartBeatV 1.3s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px rgba(255, 90, 155, 0.85));
+}
+.big-heart-v .letter-v {
+    position: absolute;
+    top: 24px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff7eb3;
+}
+@keyframes heartBeatV {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.16); }
+    30% { transform: scale(1.02); }
+    45% { transform: scale(1.14); }
+    65% { transform: scale(1); }
+}
+.floating-mini-heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 18px;
+    opacity: 0;
+    animation: floatUpHeart 4.5s linear infinite;
+    pointer-events: none;
+}
+.floating-mini-heart:nth-child(2) { left: 12%; animation-delay: 0s; animation-duration: 4.2s; }
+.floating-mini-heart:nth-child(3) { left: 26%; animation-delay: 1.4s; animation-duration: 5s; }
+.floating-mini-heart:nth-child(4) { left: 74%; animation-delay: 0.7s; animation-duration: 4.6s; }
+.floating-mini-heart:nth-child(5) { left: 88%; animation-delay: 2.2s; animation-duration: 4.9s; }
+.floating-mini-heart:nth-child(6) { left: 48%; animation-delay: 3.1s; animation-duration: 5.2s; }
+@keyframes floatUpHeart {
+    0% { transform: translateY(0) scale(0.7); opacity: 0; }
+    20% { opacity: 0.9; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-195px) scale(1.25); opacity: 0; }
+}
 
 /* GALERI */
 .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 640px; margin: 0 auto; }
@@ -558,7 +690,10 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
   <div class="gate-card">
     <h2>🔒 Akses Terkunci</h2>
     <p>Masukkan kata sandi khusus untuk membuka halaman ini.</p>
-    <input type="password" id="password-input" class="gate-input" placeholder="Masukkan sandi..." autocomplete="off">
+    <div class="password-wrapper">
+      <input type="password" id="password-input" class="gate-input" placeholder="Masukkan sandi..." autocomplete="off">
+      <button type="button" id="toggle-password-btn" class="toggle-password-btn" onclick="togglePasswordVisibility()" title="Lihat / Sembunyikan Sandi" aria-label="Lihat atau sembunyikan sandi">👁️</button>
+    </div>
     <p class="gate-error" id="password-error"></p>
     <button class="neon-button" type="button" onclick="checkPassword()">Buka</button>
   </div>
@@ -611,7 +746,7 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
   <div class="gate-card">
     <span class="ai-badge">PESAN SPESIAL</span>
     <div class="comic-bubble" id="comic-text">
-      Hehe beneran kamu yaa! Aku disuruh bilang sesuatu,biar kamu senyum hari ini,soalnya kamu lucu sih 😊😘
+      Hehe beneran kamu yaa! Aku disuruh bilang sesuatu biar kamu senyum hari ini 😊
     </div>
 
     <div class="ai-robot-wrap roaming" id="chat-robot-wrap" aria-hidden="true">
@@ -735,14 +870,14 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     </svg>
   </div>
 
-  <img class="profile-pic" src="Vyna22.jpg" alt="Vyna Sylviana">
-  <h2>Angels From Heaven</h2>
+  <img class="profile-pic" src="Vyna_Sylviana.jpg" alt="Vyna Sylviana">
+  <h2>Queen Of Angel</h2>
   <p>Vyna Sylviana</p>
 
   <a class="link" href="https://www.instagram.com/fauzan02_rzan?mdxt=eWExcHp2MnA5bmVz" onclick="openSocialPrompt(event, 'instagram', this.href)">Instagram</a>
   <a class="link" href="https://www.tiktok.com/@rofialqory?_r=1&_t=ZS-9Ayv8YvK0G4" onclick="openSocialPrompt(event, 'tiktok', this.href)">TikTok</a>
   <a class="link" href="#galeri" onclick="openPanel('gallery-panel'); return false;">My File</a>
-  <a class="link" href="#my-note" onclick="openPanel('note-panel'); return false;">My Messages</a>
+  <a class="link" href="#my-note" onclick="openPanel('note-panel'); return false;">My Note</a>
 </div>
 
 <!-- TOMBOL MUSIK DI KANAN BAWAH -->
@@ -799,7 +934,7 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
 <!-- PANEL MY NOTE -->
 <section class="panel" id="note-panel" aria-hidden="true">
   <div class="panel-card">
-    <div class="panel-robot-companion">
+    <div class="note-robot-roam">
       <svg class="mini-robot-bob" viewBox="0 0 120 115" width="48" height="46" xmlns="http://www.w3.org/2000/svg">
         <line x1="60" y1="24" x2="60" y2="10" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
         <circle class="robot-antenna-tip" cx="60" cy="9" r="5" fill="#00f0ff"/>
@@ -818,30 +953,36 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
         </g>
         <rect x="36" y="75" width="48" height="28" rx="12" fill="#102542" stroke="#00f0ff" stroke-width="2.5"/>
       </svg>
-      <span>Baca pelan-pelan yaa, aku temenin sambil senyum di sini 😊</span>
+      <span>Sambil baca, aku lari-lari nemenin kamu yaa! 😍</span>
     </div>
 
     <h2 class="panel-title">My Note</h2>
-    <p class="panel-description">Kata-kata spesial dan tempat menyimpan file kamu.</p>
+    <p class="panel-description">Ada beberapa surat kecil khusus buat kamu...</p>
 
+    <div class="letter-badge" id="letter-indicator">SURAT 1 / 4</div>
     <div class="permanent-note-box">
-Untuk Vyna Sylviana,
-
-Terima kasih sudah hadir dan membuat hari-hari terasa jauh lebih indah.
-Kamu adalah alasan sederhana kenapa banyak hal kecil terasa begitu berarti.
-Jangan lupa jaga kesehatan, tetap tersenyum, dan ingat kalau kamu selalu berharga.
-
-— Selalu untukmu.
+      <span id="typed-letter-text"></span><span class="typing-cursor"></span>
     </div>
 
-    <div class="note-storage-box">
-      <h3>📁 Penyimpanan File</h3>
-      <p style="font-size:12px; color:#bdefff; margin:0 0 12px;">
-        Pilih file dari perangkat untuk disimpan di halaman ini (tersimpan otomatis di browser kamu). Disarankan file di bawah 2 MB agar penyimpanan browser tidak penuh.
-      </p>
-      <input type="file" id="note-file-input" style="display:none;" onchange="handleSaveNoteFile(event)">
-      <button class="neon-button" type="button" onclick="document.getElementById('note-file-input').click()">+ Simpan File</button>
-      <ul class="note-file-list" id="note-file-list"></ul>
+    <div class="note-nav-buttons">
+      <button class="neon-button" id="btn-prev-letter" type="button" onclick="prevLetter()">◀ Sebelumnya</button>
+      <button class="neon-button" id="btn-next-letter" type="button" onclick="nextLetter()">Surat Berikutnya ▶</button>
+    </div>
+
+    <!-- ANIMASI LOVE DENGAN HURUF V -->
+    <div class="love-v-stage" aria-hidden="true">
+      <div class="big-heart-v">
+        <svg viewBox="0 0 100 92" width="96" height="96" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 88 C50 88 8 60 8 30 C8 14 21 4 34 4 C42 4 48 9 50 15 C52 9 58 4 66 4 C79 4 92 14 92 30 C92 60 50 88 50 88 Z"
+                fill="#ff4f93" stroke="#ffb3d1" stroke-width="2.5"/>
+        </svg>
+        <span class="letter-v">V</span>
+      </div>
+      <span class="floating-mini-heart">💖</span>
+      <span class="floating-mini-heart">💗</span>
+      <span class="floating-mini-heart">✨</span>
+      <span class="floating-mini-heart">💕</span>
+      <span class="floating-mini-heart">💙</span>
     </div>
 
     <div class="panel-actions">
@@ -896,8 +1037,20 @@ Jangan lupa jaga kesehatan, tetap tersenyum, dan ingat kalau kamu selalu berharg
 
 <script>
 // =========================================================
-// 1. LOGIKA SANDI, PERTANYAAN AI, & PERCAKAPAN KOMIK
+// 1. LOGIKA SANDI (LIHAT/TUTUP), PERTANYAAN AI, & KOMIK
 // =========================================================
+function togglePasswordVisibility() {
+  const input = document.getElementById('password-input');
+  const btn = document.getElementById('toggle-password-btn');
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.textContent = '🙈';
+  } else {
+    input.type = 'password';
+    btn.textContent = '👁️';
+  }
+}
+
 function checkPassword() {
   const input = document.getElementById('password-input');
   const error = document.getElementById('password-error');
@@ -975,7 +1128,6 @@ function enterMainSite() {
   document.getElementById('ai-chat-screen').classList.add('hidden');
 }
 
-// Fungsi tombol menghindar umum
 function attachDodge(btnId, areaId, onDodgeCallback) {
   const btn = document.getElementById(btnId);
   const area = document.getElementById(areaId);
@@ -1034,7 +1186,6 @@ function openSocialPrompt(event, platform, url) {
   const bubble = document.getElementById('social-comic-text');
   const dislikeBtn = document.getElementById('btn-social-dislike');
 
-  // Reset posisi tombol Tidak Suka
   dislikeBtn.style.position = 'relative';
   dislikeBtn.style.left = '0px';
   dislikeBtn.style.top = '0px';
@@ -1085,80 +1236,58 @@ attachDodge('btn-social-dislike', 'choice-area-social', () => {
 });
 
 // =========================================================
-// 2. PENYIMPANAN FILE DI "MY NOTE"
+// 2. SURAT ANIMASI KETIKAN DI "MY NOTE"
 // =========================================================
-const NOTE_STORAGE_KEY = 'queen_angel_saved_files_v1';
+const myLetters = [
+  "Untuk Vyna Sylviana,\n\nTerima kasih sudah hadir dan membuat hari-hari terasa jauh lebih indah.\nKamu adalah alasan sederhana kenapa banyak hal kecil terasa begitu berarti.\nJangan lupa jaga kesehatan, tetap tersenyum, dan ingat kalau kamu selalu berharga.\n\n— Selalu untukmu.",
+  "Surat Kedua,\n\nKalau kamu tanya kenapa langit di halaman ini penuh bintang, jawabannya sederhana: karena satu bintang paling terang lagi baca tulisan ini sekarang.\nSemoga lelahmu hari ini hilang pelan-pelan yaa.\n\n— Dari pengagum setiamu.",
+  "Surat Ketiga,\n\nLucu ya, cuma karena lihat senyum kamu aja, mood yang awalnya biasa bisa langsung berubah jadi bahagia banget.\nTetap jadi Vyna yang ceria dan baik hati seperti sekarang yaa.\n\n— Jangan lupa bahagia ✨",
+  "Surat Terakhir (Tapi bukan akhir perasaan hehe),\n\nTerima kasih sudah mau baca semua surat ini sampai selesai.\nKalau suatu saat hari kamu terasa berat, buka lagi halaman ini kapan pun kamu mau.\nAku selalu doain yang terbaik buat kamu.\n\n— Always cheering for you 💙"
+];
 
-function getSavedFiles() {
-  try { return JSON.parse(localStorage.getItem(NOTE_STORAGE_KEY) || '[]'); }
-  catch { return []; }
+let currentLetterIndex = 0;
+let typingTimer = null;
+
+function showLetterWithTyping(index) {
+  currentLetterIndex = index;
+  const textEl = document.getElementById('typed-letter-text');
+  const indicator = document.getElementById('letter-indicator');
+  const prevBtn = document.getElementById('btn-prev-letter');
+  const nextBtn = document.getElementById('btn-next-letter');
+
+  if (!textEl) return;
+  if (typingTimer) clearInterval(typingTimer);
+
+  const fullText = myLetters[currentLetterIndex];
+  indicator.textContent = `SURAT ${currentLetterIndex + 1} / ${myLetters.length}`;
+  prevBtn.style.opacity = currentLetterIndex === 0 ? '0.45' : '1';
+  prevBtn.disabled = currentLetterIndex === 0;
+  nextBtn.textContent = currentLetterIndex === myLetters.length - 1 ? 'Baca dari Awal ↻' : 'Surat Berikutnya ▶';
+
+  textEl.textContent = '';
+  let charPos = 0;
+  typingTimer = setInterval(() => {
+    textEl.textContent += fullText.charAt(charPos);
+    charPos++;
+    if (charPos >= fullText.length) {
+      clearInterval(typingTimer);
+      typingTimer = null;
+    }
+  }, 28);
 }
-function setSavedFiles(files) { localStorage.setItem(NOTE_STORAGE_KEY, JSON.stringify(files)); }
-function formatBytes(bytes) {
-  if (bytes < 1024) return bytes + ' B';
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-}
-function renderNoteFiles() {
-  const list = document.getElementById('note-file-list');
-  if (!list) return;
-  const files = getSavedFiles();
-  list.innerHTML = '';
-  if (!files.length) {
-    list.innerHTML = '<li style="justify-content:center; color:#9ad8e6; font-size:13px;">Belum ada file yang disimpan.</li>';
-    return;
+
+function nextLetter() {
+  if (currentLetterIndex < myLetters.length - 1) {
+    showLetterWithTyping(currentLetterIndex + 1);
+  } else {
+    showLetterWithTyping(0);
   }
-  files.forEach((file, index) => {
-    const li = document.createElement('li');
-    const info = document.createElement('div');
-    info.className = 'note-file-info';
-    info.innerHTML = `<strong>${file.name}</strong><small>${formatBytes(file.size)} • ${file.date}</small>`;
-    const actions = document.createElement('div');
-    actions.className = 'note-file-actions';
-    const dlBtn = document.createElement('a');
-    dlBtn.href = file.dataUrl;
-    dlBtn.download = file.name;
-    dlBtn.className = 'neon-button';
-    dlBtn.style.padding = '6px 10px';
-    dlBtn.style.fontSize = '12px';
-    dlBtn.textContent = 'Unduh';
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'danger-button';
-    delBtn.textContent = 'Hapus';
-    delBtn.onclick = () => {
-      const updated = getSavedFiles();
-      updated.splice(index, 1);
-      setSavedFiles(updated);
-      renderNoteFiles();
-    };
-    actions.append(dlBtn, delBtn);
-    li.append(info, actions);
-    list.appendChild(li);
-  });
 }
-function handleSaveNoteFile(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  if (file.size > 2.5 * 1024 * 1024) {
-    alert('Ukuran file terlalu besar untuk disimpan di browser (maksimal sekitar 2.5 MB).');
-    event.target.value = '';
-    return;
+
+function prevLetter() {
+  if (currentLetterIndex > 0) {
+    showLetterWithTyping(currentLetterIndex - 1);
   }
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const files = getSavedFiles();
-    files.push({
-      name: file.name,
-      size: file.size,
-      date: new Date().toLocaleDateString('id-ID'),
-      dataUrl: e.target.result
-    });
-    try { setSavedFiles(files); renderNoteFiles(); }
-    catch { alert('Penyimpanan browser penuh. Hapus beberapa file lama terlebih dahulu.'); }
-  };
-  reader.readAsDataURL(file);
-  event.target.value = '';
 }
 
 // =========================================================
@@ -1199,8 +1328,8 @@ function hidePhoto(event) {
 // 4. DAFTAR MUSIK (Ganti path & judul lagu di sini)
 // =========================================================
 const musicQueue = [
-  { path: 'Ibadow___Ibadowa_-_For_the_rest_of_my_life__Cover_Maher_Zain_(128k).mp3', title: 'Lagu 1', artist: 'Queen Of Angel' },
-  { path: 'lagu2.mp3', title: 'Lagu 2', artist: 'Queen Of Angel' }
+  { path: 'music/lagu1.mp3', title: 'Lagu 1', artist: 'Queen Of Angel' },
+  { path: 'music/lagu2.mp3', title: 'Lagu 2', artist: 'Queen Of Angel' }
 ];
 let currentTrackIndex = 0;
 
@@ -1267,7 +1396,6 @@ function toggleMusicPlayback() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderNoteFiles();
   renderMusicList();
   const player = document.getElementById('audio-player');
   const volumeSlider = document.getElementById('volume-slider');
@@ -1302,13 +1430,21 @@ document.addEventListener('DOMContentLoaded', () => {
 function openPanel(panelId) {
   closePanels();
   const panel = document.getElementById(panelId);
-  if (panel) { panel.classList.add('active'); panel.setAttribute('aria-hidden', 'false'); }
+  if (panel) {
+    panel.classList.add('active');
+    panel.setAttribute('aria-hidden', 'false');
+    if (panelId === 'note-panel') showLetterWithTyping(0);
+  }
 }
 function closePanels() {
   document.querySelectorAll('.panel').forEach(panel => {
     panel.classList.remove('active');
     panel.setAttribute('aria-hidden', 'true');
   });
+  if (typingTimer) {
+    clearInterval(typingTimer);
+    typingTimer = null;
+  }
 }
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') { closePanels(); hidePhoto(); closeSocialPrompt(); }
