@@ -28,19 +28,21 @@ html, body {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: radial-gradient(circle at center, rgba(16, 12, 42, 0.88), #020208 88%);
+    background: radial-gradient(circle at center, rgba(16, 12, 42, 0.9), #020208 90%);
     backdrop-filter: blur(8px);
 }
 .overlay-screen.hidden { display: none; }
 .gate-card {
     position: relative;
-    width: min(400px, 100%);
+    width: min(420px, 100%);
     padding: 26px 22px;
     border-radius: 18px;
-    background: rgba(6, 10, 30, 0.92);
+    background: rgba(6, 10, 30, 0.93);
     border: 1.5px solid #00f0ff;
     box-shadow: 0 0 25px rgba(0, 240, 255, 0.45), inset 0 0 18px rgba(0, 240, 255, 0.12);
     animation: fadeIn 0.6s ease;
+    max-height: 92vh;
+    overflow-y: auto;
 }
 .gate-card h2 {
     margin: 0 0 10px;
@@ -85,11 +87,6 @@ html, body {
     padding: 4px;
     line-height: 1;
 }
-.toggle-password-btn:hover {
-    opacity: 0.8;
-    transform: translateY(-50%) scale(1.1);
-}
-
 .gate-error {
     color: #ff6b81;
     font-size: 13px;
@@ -136,12 +133,8 @@ html, body {
     animation: robotFloat 2.6s ease-in-out infinite;
     filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.55));
 }
-.ai-robot-wrap.roaming {
-    animation: robotRoam 3.6s ease-in-out infinite;
-}
-.ai-robot-wrap.laughing {
-    animation: robotLaugh 0.32s ease-in-out infinite !important;
-}
+.ai-robot-wrap.roaming { animation: robotRoam 3.6s ease-in-out infinite; }
+.ai-robot-wrap.laughing { animation: robotLaugh 0.32s ease-in-out infinite !important; }
 @keyframes robotFloat {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-9px); }
@@ -184,7 +177,7 @@ html, body {
 }
 @keyframes robotWaveLeft {
     0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(22deg); }
+    50% { transform: rotate(24deg); }
 }
 
 /* BALON KOMIK */
@@ -248,7 +241,7 @@ html, body {
     box-shadow: 0 0 15px rgba(255, 94, 126, 0.6) !important;
 }
 
-/* ROBOT NGENDAP-NGENDAP NGINTIP DI HALAMAN UTAMA */
+/* ROBOT NGENDAP-NGENDAP NGINTIP DI KANAN ATAS KOTAK UTAMA */
 .peeking-robot {
     position: absolute;
     top: -68px;
@@ -266,6 +259,77 @@ html, body {
     35% { transform: translate(-12px, 4px) rotate(-4deg); }
     55% { transform: translate(-4px, -4px) rotate(8deg); }
     78% { transform: translate(0px, 16px) rotate(-8deg); }
+}
+
+/* ROBOT LUCU DI KIRI BAWAH KOTAK UTAMA */
+.bottom-left-robot {
+    position: absolute;
+    bottom: -24px;
+    left: -58px;
+    width: 78px;
+    height: 82px;
+    z-index: 3;
+    pointer-events: none;
+    animation: robotFloatLeft 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.75));
+}
+@keyframes robotFloatLeft {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-10px) rotate(4deg); }
+}
+@media (max-width: 480px) {
+    .bottom-left-robot { left: -34px; bottom: -26px; width: 66px; height: 70px; }
+}
+
+/* BINTANG BEREKOR (KOMET) MENGELILINGI KOTAK UTAMA DEPAN -> BELAKANG */
+.main-stage {
+    position: relative;
+    width: min(270px, calc(100vw - 32px));
+    margin: 86px auto 0;
+    z-index: 2;
+}
+.comet-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+.comet-star {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 10px #fff, 0 0 22px #00f0ff, 0 0 36px #ff7eb3;
+    animation: orbitComet 5.5s linear infinite;
+}
+.comet-star::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    width: 58px;
+    height: 4px;
+    transform: translateY(-50%);
+    border-radius: 99px;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.65), #ffffff);
+    filter: blur(0.6px);
+}
+@keyframes orbitComet {
+    0%   { transform: translate(-185px, -30px) scale(0.75) rotate(-8deg); z-index: 1; opacity: 0.55; }
+    15%  { transform: translate(-120px, -110px) scale(0.65) rotate(-25deg); z-index: 1; opacity: 0.45; }
+    25%  { transform: translate(0px, -145px) scale(0.6) rotate(0deg); z-index: 1; opacity: 0.4; }
+    40%  { transform: translate(160px, -65px) scale(0.78) rotate(22deg); z-index: 1; opacity: 0.6; }
+    50%  { transform: translate(185px, 20px) scale(1.05) rotate(12deg); z-index: 6; opacity: 1; }
+    65%  { transform: translate(115px, 115px) scale(1.22) rotate(160deg); z-index: 6; opacity: 1; }
+    75%  { transform: translate(0px, 150px) scale(1.28) rotate(180deg); z-index: 6; opacity: 1; }
+    90%  { transform: translate(-155px, 75px) scale(1.05) rotate(205deg); z-index: 6; opacity: 0.95; }
+    100% { transform: translate(-185px, -30px) scale(0.75) rotate(352deg); z-index: 1; opacity: 0.55; }
+}
+.comet-star.second {
+    animation-delay: -2.75s;
 }
 
 /* ROBOT PENDAMPING DI DALAM PANEL GALERI */
@@ -351,10 +415,9 @@ html, body {
 .container {
     position: relative;
     z-index: 2;
-    width: min(270px, calc(100vw - 32px));
-    margin: 86px auto 0;
+    width: 100%;
     padding: 16px;
-    background: rgba(5, 8, 22, 0.72);
+    background: rgba(5, 8, 22, 0.76);
     border: 1px solid rgba(0, 240, 255, 0.95);
     border-radius: 15px;
     box-shadow:
@@ -405,7 +468,8 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     transform: scale(1.04);
 }
 @media (max-height: 680px) {
-    .container { margin-top: 62px; padding: 12px; }
+    .main-stage { margin-top: 56px; }
+    .container { padding: 12px; }
     .container img.profile-pic { width: 120px; height: 120px; }
     .link { margin: 7px 0; padding: 9px; }
 }
@@ -487,7 +551,7 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
 }
 .neon-button:hover { background: #00f0ff; color: #001018; box-shadow: 0 0 22px #00f0ff; }
 
-/* MY NOTE — ANIMASI SURAT, ROBOT, & LOVE V */
+/* MY NOTE — SURAT FILOSOFIS, ROBOT, & LOVE V */
 .note-robot-roam {
     display: flex;
     align-items: center;
@@ -509,9 +573,9 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     text-align: left;
 }
 @keyframes noteRobotPlayful {
-    0%, 100% { transform: translate(-28px, 0px) rotate(-4deg); }
+    0%, 100% { transform: translate(-24px, 0px) rotate(-4deg); }
     25% { transform: translate(0px, -8px) rotate(0deg); }
-    50% { transform: translate(28px, 2px) rotate(4deg); }
+    50% { transform: translate(24px, 2px) rotate(4deg); }
     75% { transform: translate(8px, -6px) rotate(-2deg); }
 }
 
@@ -520,7 +584,7 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     padding: 20px;
     margin: 0 auto 16px;
     max-width: 680px;
-    min-height: 190px;
+    min-height: 200px;
     border-radius: 14px;
     border: 1.5px solid rgba(0, 240, 255, 0.7);
     background: rgba(0, 18, 40, 0.72);
@@ -566,8 +630,8 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
 .love-v-stage {
     position: relative;
     max-width: 680px;
-    height: 170px;
-    margin: 10px auto 0;
+    height: 150px;
+    margin: 10px auto 22px;
     border-radius: 16px;
     border: 1px dashed rgba(255, 110, 175, 0.6);
     background: radial-gradient(circle at center, rgba(255, 70, 145, 0.16), rgba(0, 10, 28, 0.45));
@@ -578,8 +642,8 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
 }
 .big-heart-v {
     position: relative;
-    width: 96px;
-    height: 96px;
+    width: 88px;
+    height: 88px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -588,8 +652,8 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
 }
 .big-heart-v .letter-v {
     position: absolute;
-    top: 24px;
-    font-size: 34px;
+    top: 21px;
+    font-size: 32px;
     font-weight: bold;
     color: #ffffff;
     text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff7eb3;
@@ -618,7 +682,123 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     0% { transform: translateY(0) scale(0.7); opacity: 0; }
     20% { opacity: 0.9; }
     80% { opacity: 0.8; }
-    100% { transform: translateY(-195px) scale(1.25); opacity: 0; }
+    100% { transform: translateY(-170px) scale(1.25); opacity: 0; }
+}
+
+/* =========================
+   MINI GAME TANGKAP HATI
+   ========================= */
+.mini-game-card {
+    max-width: 680px;
+    margin: 0 auto 22px;
+    padding: 18px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(0, 240, 255, 0.7);
+    background: rgba(5, 12, 34, 0.78);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.16);
+}
+.mini-game-card h3 {
+    margin: 0 0 6px;
+    color: #00f0ff;
+}
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    font-size: 13px;
+    color: #d9faff;
+    margin: 8px 0 12px;
+    font-weight: bold;
+}
+.game-arena {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    border-radius: 12px;
+    border: 1px dashed rgba(255, 126, 179, 0.65);
+    background: radial-gradient(circle at center, rgba(16, 20, 56, 0.85), rgba(3, 6, 18, 0.92));
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+.game-heart-target {
+    position: absolute;
+    font-size: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    filter: drop-shadow(0 0 10px rgba(255, 100, 160, 0.9));
+    transition: transform 0.12s ease;
+    display: none;
+}
+.game-heart-target:active { transform: scale(1.3); }
+.game-robot-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 13px;
+    color: #ffe2ee;
+    font-weight: bold;
+    margin-top: 8px;
+}
+.game-win-hearts {
+    font-size: 20px;
+    margin-top: 6px;
+    letter-spacing: 6px;
+    animation: heartBeatV 1.2s ease-in-out infinite;
+    display: none;
+}
+
+/* PERTANYAAN AKHIR (JATUH CINTA?) */
+.final-question-box {
+    max-width: 680px;
+    margin: 22px auto 0;
+    padding: 20px 16px;
+    border-radius: 16px;
+    border: 1.5px solid #ff7eb3;
+    background: radial-gradient(circle at center, rgba(255, 75, 145, 0.14), rgba(4, 10, 28, 0.86));
+    box-shadow: 0 0 22px rgba(255, 100, 160, 0.25);
+}
+.final-question-box h3 {
+    margin: 0 0 6px;
+    color: #ff9bc4;
+    text-shadow: 0 0 10px rgba(255, 126, 179, 0.7);
+}
+#final-choice-area {
+    position: relative;
+    height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* RUANGAN NEMBAK (PENGAKUAN CINTA FILOSOFIS) */
+.confession-card {
+    max-width: 560px !important;
+    border-color: #ff7eb3 !important;
+    box-shadow: 0 0 36px rgba(255, 100, 160, 0.45), 0 0 60px rgba(0, 240, 255, 0.25) !important;
+    background: radial-gradient(circle at top, rgba(45, 12, 48, 0.94), rgba(4, 8, 24, 0.96)) !important;
+}
+.confession-text {
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #f8e8f2;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 126, 179, 0.35);
+    white-space: pre-line;
+    margin: 14px 0 18px;
+}
+.confession-hearts-rain {
+    font-size: 22px;
+    letter-spacing: 8px;
+    margin-bottom: 10px;
+    animation: heartBeatV 1.4s ease-in-out infinite;
 }
 
 /* GALERI */
@@ -731,7 +911,7 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
 
     <span class="ai-badge">AI VERIFICATION</span>
     <h2>Haii, tunggu sebentar...</h2>
-    <p>Apakah ini benar dengan wanita cantik dari kahyangan?</p>
+    <p>Apakah ini benar kamu wanita yang cantik itu?</p>
     <div class="choice-area" id="choice-area-1">
       <button class="neon-button" id="btn-yes" type="button" onclick="openAiChatScreen()">Iya</button>
       <button class="neon-button dodge-btn" id="btn-no" type="button">Bukan</button>
@@ -746,7 +926,7 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
   <div class="gate-card">
     <span class="ai-badge">PESAN SPESIAL</span>
     <div class="comic-bubble" id="comic-text">
-      Hehe beneran kamu yaa! Aku disuruh bilang sesuatu dia lho biar kamu senyum hari ini 😊
+      Hehe beneran kamu yaa! Aku disuruh bilang sesuatu biar kamu senyum hari ini 😊
     </div>
 
     <div class="ai-robot-wrap roaming" id="chat-robot-wrap" aria-hidden="true">
@@ -836,6 +1016,39 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
   </div>
 </div>
 
+<!-- =====================================
+     5. RUANGAN PENGAKUAN CINTA (NEMBAK)
+     ===================================== -->
+<div class="overlay-screen hidden" id="confession-screen">
+  <div class="gate-card confession-card">
+    <button class="close-modal-x" type="button" onclick="closeConfession()">×</button>
+    <div class="confession-hearts-rain">💖 ✨ 💙 💗 ✨</div>
+    <span class="ai-badge" style="background:#ff7eb3; color:#1f0210;">UNTUK VYNA SYLVIANA</span>
+    <h2 style="color:#ff9bc4; text-shadow:0 0 14px #ff5e9e;">Satu Pengakuan yang Selama Ini Tenang</h2>
+    <div class="confession-text">
+Vyna,
+
+Jika para filsuf menghabiskan hidupnya mencari definisi tentang makna,
+bagiku makna itu sederhana sejak aku mengenalmu:
+ia tidak ditemukan di dalam buku yang tebal,
+melainkan pada ketenangan yang lahir setiap kali aku melihat senyummu.
+
+Cinta bukanlah keinginan untuk memiliki sesuatu agar tetap di sini,
+melainkan keberanian untuk berkata dengan jujur bahwa hadirmu
+telah mengubah cara jiwaku memandang waktu.
+Di antara jutaan kemungkinan di semesta yang luas ini,
+hatiku selalu menemukan jalannya pulang padamu.
+
+Maka malam ini, tanpa tergesa dan tanpa pura-pura,
+aku ingin bertanya dengan seluruh ketulusan yang aku punya:
+
+Maukah kamu berjalan bersamaku,
+menjadi bagian terindah dari cerita yang sedang kutulis ini?
+    </div>
+    <button class="neon-button" style="border-color:#ff7eb3; background:rgba(255,126,179,0.18);" type="button" onclick="closeConfession()">Tutup Ruangan 💖</button>
+  </div>
+</div>
+
 <!-- BACKGROUND GALAXY & BINTANG -->
 <div id="webgl-container"></div>
 <div class="stars"></div>
@@ -845,39 +1058,70 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
   <span class="shooting-star"></span>
 </div>
 
-<!-- KONTEN UTAMA -->
-<div class="container">
-  <!-- ROBOT NGENDAP-NGENDAP NGINTIP DENGAN TANGAN BERGERAK -->
-  <div class="peeking-robot" aria-hidden="true">
-    <svg viewBox="0 0 120 125" width="84" height="86" xmlns="http://www.w3.org/2000/svg">
-      <line x1="60" y1="26" x2="60" y2="12" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
-      <circle class="robot-antenna-tip" cx="60" cy="10" r="6" fill="#00f0ff"/>
-      <rect x="20" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
-      <rect x="90" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
-      <rect x="28" y="26" width="64" height="50" rx="18" fill="#102542" stroke="#00f0ff" stroke-width="3"/>
-      <rect x="36" y="34" width="48" height="34" rx="11" fill="#041022"/>
-      <circle class="robot-eye" cx="49" cy="49" r="5.5" fill="#00f0ff"/>
-      <circle class="robot-eye" cx="71" cy="49" r="5.5" fill="#00f0ff"/>
-      <ellipse cx="42" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
-      <ellipse cx="78" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
-      <path d="M52 57 Q60 64 68 57" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
-      <g class="robot-wave-arm-left">
-        <rect x="18" y="66" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
-      </g>
-      <g class="robot-wave-arm">
-        <rect x="88" y="62" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
-      </g>
-    </svg>
+<!-- KONTEN UTAMA DENGAN KOMET MENGORBIT DEPAN -> BELAKANG -->
+<div class="main-stage">
+  <div class="comet-orbit" aria-hidden="true">
+    <div class="comet-star"></div>
+    <div class="comet-star second"></div>
   </div>
 
-  <img class="profile-pic" src="Vyna22.jpg" alt="Vyna Sylviana">
-  <h2>Queen of Heaven</h2>
-  <p>Vyna Sylviana</p>
+  <div class="container">
+    <!-- ROBOT NGENDAP-NGENDAP NGINTIP DI KANAN ATAS -->
+    <div class="peeking-robot" aria-hidden="true">
+      <svg viewBox="0 0 120 125" width="84" height="86" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="26" x2="60" y2="12" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+        <circle class="robot-antenna-tip" cx="60" cy="10" r="6" fill="#00f0ff"/>
+        <rect x="20" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+        <rect x="90" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+        <rect x="28" y="26" width="64" height="50" rx="18" fill="#102542" stroke="#00f0ff" stroke-width="3"/>
+        <rect x="36" y="34" width="48" height="34" rx="11" fill="#041022"/>
+        <circle class="robot-eye" cx="49" cy="49" r="5.5" fill="#00f0ff"/>
+        <circle class="robot-eye" cx="71" cy="49" r="5.5" fill="#00f0ff"/>
+        <ellipse cx="42" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
+        <ellipse cx="78" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
+        <path d="M52 57 Q60 64 68 57" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="robot-wave-arm-left">
+          <rect x="18" y="66" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <g class="robot-wave-arm">
+          <rect x="88" y="62" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
 
-  <a class="link" href="https://www.instagram.com/fauzan02_rzan?mdxt=eWExcHp2MnA5bmVz" onclick="openSocialPrompt(event, 'instagram', this.href)">Instagram</a>
-  <a class="link" href="https://www.tiktok.com/@rofialqory?_r=1&_t=ZS-9Ayv8YvK0G4" onclick="openSocialPrompt(event, 'tiktok', this.href)">TikTok</a>
-  <a class="link" href="#galeri" onclick="openPanel('gallery-panel'); return false;">My File</a>
-  <a class="link" href="#my-note" onclick="openPanel('note-panel'); return false;">My Note</a>
+    <!-- ROBOT AI KECIL DI KIRI BAWAH MELAMBAIKAN TANGAN -->
+    <div class="bottom-left-robot" aria-hidden="true">
+      <svg viewBox="0 0 120 125" width="78" height="82" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="26" x2="60" y2="12" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+        <circle class="robot-antenna-tip" cx="60" cy="10" r="6" fill="#ff7eb3"/>
+        <rect x="20" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+        <rect x="90" y="42" width="10" height="22" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+        <rect x="28" y="26" width="64" height="50" rx="18" fill="#102542" stroke="#00f0ff" stroke-width="3"/>
+        <rect x="36" y="34" width="48" height="34" rx="11" fill="#041022"/>
+        <circle class="robot-eye" cx="49" cy="49" r="5.5" fill="#00f0ff"/>
+        <circle class="robot-eye" cx="71" cy="49" r="5.5" fill="#00f0ff"/>
+        <ellipse cx="42" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
+        <ellipse cx="78" cy="57" rx="4.5" ry="2.5" fill="#ff7eb3" opacity="0.8"/>
+        <path d="M52 57 Q60 65 68 57" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="robot-wave-arm-left">
+          <rect x="17" y="64" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <g class="robot-wave-arm">
+          <rect x="89" y="62" width="14" height="24" rx="7" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <rect x="36" y="79" width="48" height="30" rx="13" fill="#102542" stroke="#00f0ff" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <img class="profile-pic" src="Vyna_Sylviana.jpg" alt="Vyna Sylviana">
+    <h2>Queen Of Angel</h2>
+    <p>Vyna Sylviana</p>
+
+    <a class="link" href="https://www.instagram.com/fauzan02_rzan?mdxt=eWExcHp2MnA5bmVz" onclick="openSocialPrompt(event, 'instagram', this.href)">Instagram</a>
+    <a class="link" href="https://www.tiktok.com/@rofialqory?_r=1&_t=ZS-9Ayv8YvK0G4" onclick="openSocialPrompt(event, 'tiktok', this.href)">TikTok</a>
+    <a class="link" href="#galeri" onclick="openPanel('gallery-panel'); return false;">My File</a>
+    <a class="link" href="#my-note" onclick="openPanel('note-panel'); return false;">My Note</a>
+  </div>
 </div>
 
 <!-- TOMBOL MUSIK DI KANAN BAWAH -->
@@ -957,9 +1201,9 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     </div>
 
     <h2 class="panel-title">My Note</h2>
-    <p class="panel-description">Ada beberapa surat kecil nih khusus buat kamu...</p>
+    <p class="panel-description">7 Surat Filosofis Khusus Untuk Vyna Sylviana</p>
 
-    <div class="letter-badge" id="letter-indicator">SURAT 1 / 4</div>
+    <div class="letter-badge" id="letter-indicator">SURAT 1 / 7</div>
     <div class="permanent-note-box">
       <span id="typed-letter-text"></span><span class="typing-cursor"></span>
     </div>
@@ -972,7 +1216,7 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     <!-- ANIMASI LOVE DENGAN HURUF V -->
     <div class="love-v-stage" aria-hidden="true">
       <div class="big-heart-v">
-        <svg viewBox="0 0 100 92" width="96" height="96" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 100 92" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 88 C50 88 8 60 8 30 C8 14 21 4 34 4 C42 4 48 9 50 15 C52 9 58 4 66 4 C79 4 92 14 92 30 C92 60 50 88 50 88 Z"
                 fill="#ff4f93" stroke="#ffb3d1" stroke-width="2.5"/>
         </svg>
@@ -983,6 +1227,35 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
       <span class="floating-mini-heart">✨</span>
       <span class="floating-mini-heart">💕</span>
       <span class="floating-mini-heart">💙</span>
+    </div>
+
+    <!-- MINI GAME TANGKAP HATI -->
+    <div class="mini-game-card">
+      <h3>🎮 Permainan Kecil: Tangkap 5 Hati</h3>
+      <p style="font-size:13px; color:#d9faff; margin:0 0 8px;">Tangkap 5 hati yang muncul dalam 10 detik. Kalau gagal, robotnya bakal ngetawain lho! 😄</p>
+      <div class="game-stats">
+        <span>Skor: <strong id="game-score">0</strong> / 5</span>
+        <span>Waktu: <strong id="game-timer">10</strong> dtk</span>
+      </div>
+      <div class="game-arena" id="game-arena">
+        <button type="button" id="game-heart-btn" class="game-heart-target" onclick="catchGameHeart()">💖</button>
+      </div>
+      <button class="neon-button" id="btn-start-game" type="button" onclick="startHeartGame()">Mulai Main</button>
+      <div class="game-robot-feedback">
+        <span style="font-size:24px;" id="game-robot-emoji">🤖</span>
+        <span id="game-robot-msg">Siap? Klik Mulai Main buat buktiin kecepatan kamu!</span>
+      </div>
+      <div class="game-win-hearts" id="game-win-hearts">💖 💗 💙 💕 ✨</div>
+    </div>
+
+    <!-- PERTANYAAN AKHIR: JATUH CINTA? -->
+    <div class="final-question-box">
+      <h3>Satu Pertanyaan Terakhir...</h3>
+      <p style="font-size:15px; color:#ffe6f2; margin:0 0 8px;">Apakah kamu jatuh cinta pada pembuat web ini?</p>
+      <div class="choice-area" id="final-choice-area">
+        <button class="neon-button" style="border-color:#ff7eb3;" type="button" onclick="openConfession()">Iya ❤️</button>
+        <button class="neon-button dodge-btn" id="btn-final-no" type="button">Tidak</button>
+      </div>
     </div>
 
     <div class="panel-actions">
@@ -1009,7 +1282,7 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     <p class="music-heading">NOW PLAYING</p>
     <img id="album-cover" src="https://placehold.co/500x500/071426/00f0ff?text=QUEEN+OF+ANGEL" alt="Cover musik">
     <h2 id="song-title">Pilih lagu</h2>
-    <p id="song-artist">You are always in My heart</p>
+    <p id="song-artist">Queen Of Angel</p>
 
     <audio id="audio-player" preload="metadata"></audio>
 
@@ -1077,11 +1350,10 @@ const sweetComicLines = [
 ];
 const laughLines = [
   "Wkwkwk gak kena! Tombolnya kabur! 😝",
-  "Hahaha meleset lagi! Jangan klik yang itu dong cantik😆",
-  "Eits gak bisa diklik! Aku sudah jaga-jaga.wlleeee 😎"
+  "Hahaha meleset lagi! Jangan klik yang itu dong 😆",
+  "Eits gak bisa diklik! Robotku sudah jaga-jaga 😎"
 ];
 
-// Rayuan & Lelucon KHUSUS Instagram
 const igComicLines = [
   "Eh mau buka Instagram yaa? Hati-hati nanti senyum sendiri liat postingannya 😳✨",
   "Tahu gak bedanya Instagram sama kamu? Kalau Instagram isinya story, kalau kamu isinya selalu di hati 💙",
@@ -1093,15 +1365,14 @@ const igLaughLines = [
   "Eits kabur! Udah deh klik 'Suka' aja biar si pemilik IG senang banget hari ini 🥰"
 ];
 
-// Rayuan & Lelucon KHUSUS TikTok
 const tiktokComicLines = [
   "Ciee mau buka TikTok! Awas nanti FYP-nya kalah cantik sama kamu 🤭✨",
   "TikTok mah cuma 15 detik, tapi kalau mikirin kamu tuh bisa seharian penuh gak kelar-kelar 💙",
-  "Yuk intip TikTok-nya sama-sama! Jangan lupa senyum pas nonton videonya yaa 😊"
+  "Yuk intip TikTok-nya! Jangan lupa senyum pas nonton videonya yaa 😊"
 ];
 const tiktokLaughLines = [
   "Hahaha gak kena lagi! Nolak buka TikTok sama aja nolak senyum gratis lho 😜",
-  "Wkwkwk meleset! Aku gak bakal kasih tombol itu ketangkap,sebelum kamu klik 'Suka' 😆",
+  "Wkwkwk meleset! Aku gak bakal kasih tombol itu ketangkap sebelum kamu klik 'Suka' 😆",
   "Eits gagal! Udah klik 'Suka' aja, nanti aku joget bareng di dalam TikTok-nya 🤖💃"
 ];
 
@@ -1149,6 +1420,7 @@ function attachDodge(btnId, areaId, onDodgeCallback) {
 }
 
 attachDodge('btn-no', 'choice-area-1');
+attachDodge('btn-final-no', 'final-choice-area');
 
 let laughTimeout = null;
 attachDodge('btn-dislike', 'choice-area-2', () => {
@@ -1170,7 +1442,7 @@ attachDodge('btn-dislike', 'choice-area-2', () => {
   }, 1300);
 });
 
-// Logika Popup IG & TikTok
+// Popup IG & TikTok
 let pendingSocialUrl = '';
 let pendingSocialPlatform = 'instagram';
 let socialInterval = null;
@@ -1235,14 +1507,25 @@ attachDodge('btn-social-dislike', 'choice-area-social', () => {
   }, 1500);
 });
 
+// Ruangan Pengakuan Cinta
+function openConfession() {
+  document.getElementById('confession-screen').classList.remove('hidden');
+}
+function closeConfession() {
+  document.getElementById('confession-screen').classList.add('hidden');
+}
+
 // =========================================================
-// 2. SURAT ANIMASI KETIKAN DI "MY NOTE"
+// 2. 7 SURAT FILOSOFIS DI "MY NOTE"
 // =========================================================
 const myLetters = [
-  "Untuk Vyna Sylviana,\n\nTerima kasih sudah hadir dan membuat hari-hari terasa jauh lebih indah.\nKamu adalah alasan sederhana kenapa banyak hal kecil terasa begitu berarti.\nJangan lupa jaga kesehatan, tetap tersenyum, dan ingat kalau kamu selalu berharga.\n\n— Selalu untukmu.",
-  "Surat Kedua,\n\nKalau kamu tanya kenapa langit di halaman ini penuh bintang, jawabannya sederhana: karena satu bintang paling terang lagi baca tulisan ini sekarang.\nSemoga lelahmu hari ini hilang pelan-pelan yaa.\n\n— Dari pengagum setiamu.",
-  "Surat Ketiga,\n\nLucu ya, cuma karena lihat senyum kamu aja, mood yang awalnya biasa bisa langsung berubah jadi bahagia banget.\nTetap jadi Vyna yang ceria dan baik hati seperti sekarang yaa.\n\n— Jangan lupa bahagia ✨",
-  "Surat Terakhir (Tapi bukan akhir perasaan hehe),\n\nTerima kasih sudah mau baca semua surat ini sampai selesai.\nKalau suatu saat hari kamu terasa berat, buka lagi halaman ini kapan pun kamu mau.\nAku selalu doain yang terbaik buat kamu.\n\n— Always cheering for you 💙"
+  "I. Tentang Pertemuan\n\nVyna,\nPara filsuf percaya bahwa tidak ada pertemuan yang benar-benar kebetulan. Di antara jutaan lintasan waktu yang saling bersilangan, semesta memilih mempertemukanku denganmu—dan sejak saat itu, segala hal yang semula biasa mendadak memiliki makna yang tenang.",
+  "II. Hakikat Keindahan\n\nKeindahan sejati bukanlah sesuatu yang memaksa mata untuk melihat, melainkan sesuatu yang membuat jiwa merasa pulang. Begitulah caramu hadir: sederhana, namun mampu menenangkan gaduh di kepalaku lebih baik dari ribuan kata bijak.",
+  "III. Tentang Waktu\n\nWaktu sering dianggap sesuatu yang terus berjalan dan meninggalkan kenangan. Namun setiap kali aku memikirkanmu, waktu seakan melambat—mengajarkanku bahwa satu detik yang bermakna jauh lebih berharga daripada seribu hari yang hampa.",
+  "IV. Makna Mengagumi\n\nMengagumimu dalam diam adalah bentuk kesabaran yang paling indah. Seperti malam yang tidak pernah memaksa bintang untuk turun, aku pun belajar mencintai cahayamu dari jarak yang paling jujur dan penuh hormat.",
+  "V. Keutuhan Rasa\n\nCinta yang dewasa tidak lahir dari kekurangan yang ingin ditambal, melainkan dari dua jiwa yang utuh dan memilih saling menerangi. Dan aku ingin menjadi salah satu alasan mengapa hari-harimu terasa lebih hangat.",
+  "VI. Doa yang Sederhana\n\nDi balik semua baris kode dan bintang-bintang buatan di halaman ini, tersimpan doa yang paling tulus: semoga dunia selalu bersikap lembut padamu, dan semoga senyummu tidak pernah kehilangan alasannya.",
+  "VII. Untukmu, Hari Ini\n\nJika kamu sampai pada surat ketujuh ini, ketahuilah satu hal yang pasti: tidak ada algoritma di dunia ini yang mampu mengukur seberapa berharganya dirimu. Terima kasih sudah ada, Vyna Sylviana. Terima kasih sudah menjadi alasan mengapa aku percaya pada keindahan cinta."
 ];
 
 let currentLetterIndex = 0;
@@ -1273,25 +1556,104 @@ function showLetterWithTyping(index) {
       clearInterval(typingTimer);
       typingTimer = null;
     }
-  }, 28);
+  }, 24);
 }
 
 function nextLetter() {
-  if (currentLetterIndex < myLetters.length - 1) {
-    showLetterWithTyping(currentLetterIndex + 1);
-  } else {
-    showLetterWithTyping(0);
-  }
+  if (currentLetterIndex < myLetters.length - 1) showLetterWithTyping(currentLetterIndex + 1);
+  else showLetterWithTyping(0);
 }
 
 function prevLetter() {
-  if (currentLetterIndex > 0) {
-    showLetterWithTyping(currentLetterIndex - 1);
+  if (currentLetterIndex > 0) showLetterWithTyping(currentLetterIndex - 1);
+}
+
+// =========================================================
+// 3. MINI GAME TANGKAP HATI
+// =========================================================
+let gameScore = 0;
+let gameTimeLeft = 10;
+let gameTimerId = null;
+let gameMoveId = null;
+let gameActive = false;
+
+function moveGameHeart() {
+  const arena = document.getElementById('game-arena');
+  const heart = document.getElementById('game-heart-btn');
+  if (!arena || !heart) return;
+  const maxX = Math.max(0, arena.clientWidth - 46);
+  const maxY = Math.max(0, arena.clientHeight - 46);
+  heart.style.left = Math.floor(Math.random() * maxX) + 'px';
+  heart.style.top = Math.floor(Math.random() * maxY) + 'px';
+}
+
+function startHeartGame() {
+  if (gameTimerId) clearInterval(gameTimerId);
+  if (gameMoveId) clearInterval(gameMoveId);
+
+  gameScore = 0;
+  gameTimeLeft = 10;
+  gameActive = true;
+
+  document.getElementById('game-score').textContent = '0';
+  document.getElementById('game-timer').textContent = '10';
+  document.getElementById('game-win-hearts').style.display = 'none';
+  document.getElementById('game-robot-emoji').textContent = '🤖';
+  document.getElementById('game-robot-msg').textContent = 'Ayo tangkap 5 hati! Aku lagi nonton kamu nih 👀';
+  document.getElementById('btn-start-game').textContent = 'Ulangi';
+
+  const heart = document.getElementById('game-heart-btn');
+  heart.style.display = 'block';
+  moveGameHeart();
+
+  gameMoveId = setInterval(() => {
+    if (gameActive) moveGameHeart();
+  }, 1150);
+
+  gameTimerId = setInterval(() => {
+    gameTimeLeft--;
+    document.getElementById('game-timer').textContent = String(gameTimeLeft);
+    if (gameTimeLeft <= 0) {
+      endHeartGame(false);
+    }
+  }, 1000);
+}
+
+function catchGameHeart() {
+  if (!gameActive) return;
+  gameScore++;
+  document.getElementById('game-score').textContent = String(gameScore);
+  if (gameScore >= 5) {
+    endHeartGame(true);
+  } else {
+    document.getElementById('game-robot-msg').textContent = `Wih keren! Tinggal ${5 - gameScore} hati lagi! ✨`;
+    moveGameHeart();
+  }
+}
+
+function endHeartGame(won) {
+  gameActive = false;
+  clearInterval(gameTimerId);
+  clearInterval(gameMoveId);
+  document.getElementById('game-heart-btn').style.display = 'none';
+
+  const emoji = document.getElementById('game-robot-emoji');
+  const msg = document.getElementById('game-robot-msg');
+  const winHearts = document.getElementById('game-win-hearts');
+
+  if (won) {
+    emoji.textContent = '🥰';
+    msg.textContent = 'Hebat banget!! Kamu berhasil menangkap 5 hati—dan hati pembuat web ini juga sudah kamu tangkap! 💖';
+    winHearts.style.display = 'block';
+  } else {
+    emoji.textContent = '🤣';
+    msg.textContent = 'Wkwkwk gagal nangkap hati! Pelan banget sih, ayo coba lagi biar aku berhenti ketawa! 😆';
+    winHearts.style.display = 'none';
   }
 }
 
 // =========================================================
-// 3. GALERI & LIGHTBOX
+// 4. GALERI & LIGHTBOX
 // =========================================================
 let photoZoom = 1;
 function showPhoto(img) {
@@ -1325,10 +1687,10 @@ function hidePhoto(event) {
 }
 
 // =========================================================
-// 4. DAFTAR MUSIK (Ganti path & judul lagu di sini)
+// 5. DAFTAR MUSIK (Ganti path & judul lagu di sini)
 // =========================================================
 const musicQueue = [
-  { path: 'Ibadow___Ibadowa_-_For_the_rest_of_my_life__Cover_Maher_Zain_(128k).mp3', title: 'Lagu 1', artist: 'Queen Of Angel' },
+  { path: 'music/lagu1.mp3', title: 'Lagu 1', artist: 'Queen Of Angel' },
   { path: 'music/lagu2.mp3', title: 'Lagu 2', artist: 'Queen Of Angel' }
 ];
 let currentTrackIndex = 0;
@@ -1425,7 +1787,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // =========================================================
-// 5. KONTROL PANEL
+// 6. KONTROL PANEL
 // =========================================================
 function openPanel(panelId) {
   closePanels();
@@ -1441,17 +1803,17 @@ function closePanels() {
     panel.classList.remove('active');
     panel.setAttribute('aria-hidden', 'true');
   });
-  if (typingTimer) {
-    clearInterval(typingTimer);
-    typingTimer = null;
-  }
+  if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+  if (gameTimerId) { clearInterval(gameTimerId); gameTimerId = null; }
+  if (gameMoveId) { clearInterval(gameMoveId); gameMoveId = null; }
+  gameActive = false;
 }
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { closePanels(); hidePhoto(); closeSocialPrompt(); }
+  if (event.key === 'Escape') { closePanels(); hidePhoto(); closeSocialPrompt(); closeConfession(); }
 });
 
 // =========================================================
-// 6. ANIMASI THREE.JS GALAXY SPIRAL & BINTANG
+// 7. ANIMASI THREE.JS GALAXY SPIRAL & BINTANG
 // =========================================================
 const container = document.getElementById('webgl-container');
 const scene = new THREE.Scene();
