@@ -277,8 +277,77 @@ html, body {
     0%, 100% { transform: translateY(0) rotate(-6deg); }
     50% { transform: translateY(-10px) rotate(4deg); }
 }
+
+/* ROBOT AI TIUP PELUIT ULANG TAHUN (DI LUAR KOTAK UTAMA) */
+.birthday-robot-trigger {
+    position: absolute;
+    top: 42%;
+    right: -76px;
+    width: 82px;
+    height: 92px;
+    z-index: 4;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    animation: bdayRobotBounce 2.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(255, 200, 75, 0.7));
+    transition: transform 0.2s;
+}
+.birthday-robot-trigger:hover {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 18px #ffda6b);
+}
+.birthday-click-badge {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #ff7eb3, #ffda6b);
+    color: #160518;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+    box-shadow: 0 0 10px rgba(255, 218, 107, 0.8);
+}
+@keyframes bdayRobotBounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-9px) rotate(4deg); }
+}
+.party-blower {
+    transform-origin: 64px 55px;
+    animation: blowWhistle 1.1s ease-in-out infinite;
+}
+@keyframes blowWhistle {
+    0%, 100% { transform: scaleX(0.45) rotate(0deg); }
+    45%, 65% { transform: scaleX(1.15) rotate(-8deg); }
+}
+
+/* KARTU UCAPAN ULANG TAHUN 22 */
+.birthday-card {
+    max-width: 540px !important;
+    border-color: #ffda6b !important;
+    box-shadow: 0 0 34px rgba(255, 218, 107, 0.35), 0 0 55px rgba(255, 126, 179, 0.28) !important;
+    background: radial-gradient(circle at top, rgba(46, 26, 54, 0.96), rgba(5, 9, 26, 0.97)) !important;
+}
+.birthday-text {
+    text-align: left;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #fdf2f8;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 218, 107, 0.35);
+    white-space: pre-line;
+    margin: 12px 0 18px;
+}
+
 @media (max-width: 480px) {
     .bottom-left-robot { left: -34px; bottom: -26px; width: 66px; height: 70px; }
+    .birthday-robot-trigger { right: -38px; top: 44%; width: 68px; height: 78px; }
 }
 
 /* BINTANG BEREKOR (KOMET) MENGELILINGI KOTAK UTAMA DEPAN -> BELAKANG */
@@ -328,9 +397,7 @@ html, body {
     90%  { transform: translate(-155px, 75px) scale(1.05) rotate(205deg); z-index: 6; opacity: 0.95; }
     100% { transform: translate(-185px, -30px) scale(0.75) rotate(352deg); z-index: 1; opacity: 0.55; }
 }
-.comet-star.second {
-    animation-delay: -2.75s;
-}
+.comet-star.second { animation-delay: -2.75s; }
 
 /* ROBOT PENDAMPING DI DALAM PANEL GALERI */
 .panel-robot-companion {
@@ -697,10 +764,7 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     background: rgba(5, 12, 34, 0.78);
     box-shadow: 0 0 20px rgba(0, 240, 255, 0.16);
 }
-.mini-game-card h3 {
-    margin: 0 0 6px;
-    color: #00f0ff;
-}
+.mini-game-card h3 { margin: 0 0 6px; color: #00f0ff; }
 .game-stats {
     display: flex;
     justify-content: center;
@@ -975,7 +1039,7 @@ h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
     <button class="close-modal-x" type="button" onclick="closeSocialPrompt()">×</button>
     <span class="ai-badge" id="social-badge">INSTAGRAM</span>
     <div class="comic-bubble" id="social-comic-text">
-      Eits sebelum buka, dengerin dulu yaa cantik 😊
+      Eits sebelum buka, dengerin dulu yaa 😊
     </div>
 
     <div class="ai-robot-wrap roaming" id="social-robot-wrap" aria-hidden="true">
@@ -1036,39 +1100,41 @@ melainkan pada ketenangan yang lahir setiap kali aku melihat senyummu.
 Cinta bukanlah keinginan untuk memiliki sesuatu agar tetap di sini,
 melainkan keberanian untuk berkata dengan jujur bahwa hadirmu
 telah mengubah cara jiwaku memandang waktu.
-Di antara jutaan bintang-bintang di semesta yang luas ini,
-hatiku selalu menemukan jalannya pulang kepadamu.
+Di antara jutaan kemungkinan di semesta yang luas ini,
+hatiku selalu menemukan jalannya pulang padamu.
 
-Entah mengapa, setiap kali rindu menyergapku di tengah perjalanan,
-langkahku seolah dituntun oleh sesuatu yang tak mampu kujelaskan. 
-Aku selalu ingin menemuimu di tempat di mana engkau bersimpuh, 
-menengadahkan harap, dan mencari ridho Tuhanku, yang juga Tuhanmu. 
-Sebab bagiku, tak ada pertemuan yang lebih suci daripada bertemu denganmu 
-di bawah naungan Dzat yang sama, Dzat yang menggenggam rindu kita berdua.
+Maka malam ini, tanpa tergesa dan tanpa pura-pura,
+aku ingin bertanya dengan seluruh ketulusan yang aku punya:
 
-Bahkan di tengah larutnya malam, 
-ketika langit dihiasi jutaan bintang dan rembulan yang bersinar teduh, 
-aku terlelap bersama mimpi-mimpi indahku. Dalam mimpi itu,
-ada satu bintang yang tersenyum manis di hadapanku, 
-seakan seluruh semesta sengaja menyimpan cahayanya untuk kutatap. 
-Betapa ganjilnya, bagi seorang pria yang tak pernah sekalipun mencicipi mabuk, 
-kini ia limbung dan hanyut, bukan oleh anggur,
-melainkan oleh keindahan sepasang mata yang gemerlap bagai bintang.
-Sepasang mata itu, yang kusebut: kamu.
-
-Maka aku hanya mampu meyakini bahwa segala gejolak ini, 
-segala debar dan sunyi yang menyertainya, 
-perlahan menjelma menjadi Rasa. Rasa yang tak ingin kulepaskan,
-yang kujaga dengan segenap cinta dan kasih sayang, dan 
-yang kupersembahkan sepenuhnya kepada sang bintang itu sendiri.
-
-Maka dari seluruh kata yang telah kurangkai dan kisah yang telah kututurkan, 
-kuambil satu kesimpulan yang paling jujur, yang lahir dari lubuk hati terdalam:
-
-Aku mencintaimu, dan menyayangimu wahai bintang galaxy ku.
-        
+Maukah kamu berjalan bersamaku,
+menjadi bagian terindah dari cerita yang sedang kutulis ini?
     </div>
     <button class="neon-button" style="border-color:#ff7eb3; background:rgba(255,126,179,0.18);" type="button" onclick="closeConfession()">Tutup Ruangan 💖</button>
+  </div>
+</div>
+
+<!-- =====================================
+     6. RUANGAN UCAPAN HAPPY BIRTHDAY 22
+     ===================================== -->
+<div class="overlay-screen hidden" id="birthday-screen">
+  <div class="gate-card birthday-card">
+    <button class="close-modal-x" type="button" onclick="closeBirthdayScreen()">×</button>
+    <div class="confession-hearts-rain">🎉 🎂 ✨ 🎈 💖</div>
+    <span class="ai-badge" style="background:linear-gradient(90deg,#ffda6b,#ff7eb3); color:#1a0612;">SPECIAL DAY • 22</span>
+    <h2 style="color:#ffda6b; text-shadow:0 0 14px rgba(255,218,107,0.75); margin-bottom:4px;">HAPPY BIRTHDAY 22</h2>
+    <p style="color:#ffdce9; font-weight:bold; margin:0 0 10px;">to Vyna Sylviana</p>
+    <div class="birthday-text">
+Selamat ulang tahun yang ke-22, Vyna.
+
+Di usia yang semakin dewasa ini, semoga setiap langkahmu selalu diarahkan pada kebaikan yang tenang. Tetaplah menjadi wanita yang baik hati, solehah, dan selalu menjaga kelembutan sikapmu—karena itulah kecantikan yang tidak akan pernah pudar oleh waktu.
+
+Teruslah tumbuh menjadi pribadi yang pintar, cerdas, dan bijaksana dalam memilih setiap jalan. Jangan pernah ragu pada kemampuan dirimu sendiri, sebab kamu jauh lebih kuat dan lebih berharga daripada yang sering kamu kira.
+
+Semoga di umur 22 ini, hal-hal baik datang tanpa harus diminta, doa-doa baikmu satu per satu menemukan jalannya, dan senyummu selalu punya alasan untuk kembali setiap hari.
+
+Sekali lagi, selamat bertambah usia. Tetaplah menjadi Vyna yang mengagumkan dengan caramu sendiri.
+    </div>
+    <button class="neon-button" style="border-color:#ffda6b; color:#fff7d6; background:rgba(255,218,107,0.16);" type="button" onclick="closeBirthdayScreen()">Terima Kasih ✨</button>
   </div>
 </div>
 
@@ -1136,7 +1202,37 @@ Aku mencintaimu, dan menyayangimu wahai bintang galaxy ku.
       </svg>
     </div>
 
-    <img class="profile-pic" src="Vyna22.jpg" alt="Vyna Sylviana">
+    <!-- ROBOT AI TIUP PELUIT ULANG TAHUN (KLIK UNTUK BUKA UCAPAN) -->
+    <button type="button" class="birthday-robot-trigger" onclick="openBirthdayScreen()" title="Klik aku! Ada ucapan spesial" aria-label="Buka ucapan ulang tahun Vyna Sylviana">
+      <span class="birthday-click-badge">Klik 🎉</span>
+      <svg viewBox="0 0 140 130" width="82" height="84" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="44,30 60,2 76,30" fill="#ff7eb3" stroke="#ffda6b" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="60" cy="4" r="5" fill="#ffda6b"/>
+        <rect x="20" y="44" width="10" height="20" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+        <rect x="90" y="44" width="10" height="20" rx="5" fill="#0b2847" stroke="#00f0ff" stroke-width="2"/>
+        <rect x="28" y="28" width="64" height="48" rx="18" fill="#102542" stroke="#00f0ff" stroke-width="3"/>
+        <rect x="36" y="36" width="48" height="32" rx="10" fill="#041022"/>
+        <path d="M43 49 Q49 42 55 49" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M65 49 Q71 42 77 49" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="42" cy="56" rx="4" ry="2.2" fill="#ff7eb3" opacity="0.85"/>
+        <ellipse cx="78" cy="56" rx="4" ry="2.2" fill="#ff7eb3" opacity="0.85"/>
+        <circle cx="60" cy="56" r="3.5" fill="#00f0ff"/>
+        <g class="party-blower">
+          <rect x="63" y="52" width="42" height="7" rx="3.5" fill="#ffda6b" stroke="#ff7eb3" stroke-width="1.5"/>
+          <circle cx="107" cy="55.5" r="6" fill="#ff7eb3" stroke="#ffda6b" stroke-width="1.5"/>
+        </g>
+        <g class="robot-wave-arm-left">
+          <rect x="18" y="76" width="13" height="22" rx="6.5" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <g class="robot-wave-arm">
+          <rect x="89" y="68" width="13" height="22" rx="6.5" fill="#102542" stroke="#00f0ff" stroke-width="2"/>
+        </g>
+        <rect x="36" y="79" width="48" height="30" rx="13" fill="#102542" stroke="#00f0ff" stroke-width="2.5"/>
+        <text x="60" y="99" text-anchor="middle" fill="#ffda6b" font-size="13" font-weight="bold">22</text>
+      </svg>
+    </button>
+
+    <img class="profile-pic" src="Vyna_Sylviana.jpg" alt="Vyna Sylviana">
     <h2>Queen Of Angel</h2>
     <p>Vyna Sylviana</p>
 
@@ -1366,14 +1462,14 @@ document.getElementById('password-input').addEventListener('keydown', (e) => {
 });
 
 const sweetComicLines = [
-  "Hehe beneran kamu yaa! Aku disuruh bilang sesuatu biar kamu senyum hari ini 😊",
+  "Hehe beneran kamu yaa! Aku disuruh bilang sesuatu lho. biar kamu senyum hari ini 😊",
   "Kalau bintang punya suara, pasti mereka iri karena senyummu jauh lebih terang ✨",
   "Pembuat website ini sudah lama banget mengagumimu, makanya semua ini dibuat khusus buat kamu 💙",
   "Gimana, sudah mulai senyum belum? Kalau suka, klik tombol Suka yaa! 😄"
 ];
 const laughLines = [
-  "Wkwkwk gak kena! Tombolnya kabur! wlleee😝",
-  "Hahaha meleset lagi! Jangan klik yang itu dong cantik 😆",
+  "Wkwkwk gak kena! Tombolnya kabur! 😝",
+  "Hahaha meleset lagi! Jangan klik yang itu dong 😆",
   "Eits gak bisa diklik! Robotku sudah jaga-jaga 😎"
 ];
 
@@ -1530,12 +1626,18 @@ attachDodge('btn-social-dislike', 'choice-area-social', () => {
   }, 1500);
 });
 
-// Ruangan Pengakuan Cinta
+// Ruangan Pengakuan Cinta & Ulang Tahun 22
 function openConfession() {
   document.getElementById('confession-screen').classList.remove('hidden');
 }
 function closeConfession() {
   document.getElementById('confession-screen').classList.add('hidden');
+}
+function openBirthdayScreen() {
+  document.getElementById('birthday-screen').classList.remove('hidden');
+}
+function closeBirthdayScreen() {
+  document.getElementById('birthday-screen').classList.add('hidden');
 }
 
 // =========================================================
@@ -1832,7 +1934,7 @@ function closePanels() {
   gameActive = false;
 }
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { closePanels(); hidePhoto(); closeSocialPrompt(); closeConfession(); }
+  if (event.key === 'Escape') { closePanels(); hidePhoto(); closeSocialPrompt(); closeConfession(); closeBirthdayScreen(); }
 });
 
 // =========================================================
